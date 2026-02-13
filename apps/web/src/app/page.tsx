@@ -7,9 +7,11 @@ import Stepper from "@/components/Stepper";
 import Step1 from "@/components/step1/Step1";
 import Step2 from "@/components/step2/Step2";
 import Step3 from "@/components/step3/Step3";
+import AnalysisBridge from "@/components/step1/AnalysisBridge";
 
 export default function Home() {
   const [step, setStep] = useState(1);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [loading, setLoading] = useState(false);
   const [transportType, setTransportType] = useState<TransportType>("regular");
   const [selectedDays, setSelectedDays] = useState<string[]>(["월"]);
@@ -70,11 +72,32 @@ export default function Home() {
     }
   };
 
+  const handleStep1Next = () => {
+    setIsAnalyzing(true);
+    setTimeout(() => {
+      setIsAnalyzing(false);
+      setStep(2);
+    }, 5000); // 테스트용 5초 (실제 운영 시 1초)
+  };
+
   return (
-    <Container sx={{ width: "670px", maxWidth: "670px", mx: "auto", px: 0, py: 4, bgcolor: "transparent", minHeight: "100vh" }}>
-      <Stepper step={step} />
-      <Box sx={{ bgcolor: step === 3 ? "transparent" : "#fff", p: step === 3 ? 0 : 3, borderRadius: 4 }}>
-        {step === 1 && (
+    <Container sx={{ 
+      width: "670px", 
+      maxWidth: "670px", 
+      mx: "auto", 
+      px: 0, 
+      py: 4, 
+      bgcolor: "transparent", 
+      minHeight: "100vh", 
+      display: isAnalyzing ? 'flex' : 'block', 
+      flexDirection: 'column',
+      justifyContent: isAnalyzing ? 'center' : 'flex-start',
+      alignItems: 'center'
+    }}>
+      {!isAnalyzing && <Stepper step={step} />}
+      <Box sx={{ width: '100%', bgcolor: (step === 3 || isAnalyzing) ? "transparent" : "#fff", p: (step === 3 || isAnalyzing) ? 0 : 3, borderRadius: 4 }}>
+        {isAnalyzing && <AnalysisBridge />}
+        {!isAnalyzing && step === 1 && (
           <Step1
             transportType={transportType}
             selectedDays={selectedDays}
@@ -84,10 +107,10 @@ export default function Home() {
             onToggleDay={toggleDay}
             onVehicleChange={setVehicleType}
             onWeightChange={setWeight}
-            onNext={() => setStep(2)}
+            onNext={handleStep1Next}
           />
         )}
-        {step === 2 && (
+        {!isAnalyzing && step === 2 && (
           <Step2
             budget={budget}
             customBudget={customBudget}
@@ -101,7 +124,7 @@ export default function Home() {
             onSubmit={handleStartAnalysis}
           />
         )}
-        {step === 3 && analysisResult && (
+        {!isAnalyzing && step === 3 && analysisResult && (
           <Step3
             budget={budget}
             customBudget={customBudget}
