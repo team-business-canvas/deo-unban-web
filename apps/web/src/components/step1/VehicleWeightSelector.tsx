@@ -12,7 +12,7 @@ interface VehicleWeightSelectorProps {
 export default function VehicleWeightSelector({ vehicleType, weight, onVehicleSelect, onWeightSelect }: VehicleWeightSelectorProps) {
   return (
     <Box sx={{ mb: 6 }}>
-      <Typography variant="h6" className="font-bold mb-4" sx={{ fontSize: "1.1rem" }}>차량과 톤수를 선택해 주세요.</Typography>
+      <Typography variant="h6" className="font-bold mb-4" sx={{ fontSize: "20px" }}>차량과 톤수를 선택해 주세요.</Typography>
 
       <Grid container spacing={1.5} sx={{ mb: 3 }}>
         {VEHICLES.map((v) => (

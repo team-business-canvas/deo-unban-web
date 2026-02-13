@@ -12,7 +12,7 @@ interface BudgetSelectorProps {
 export default function BudgetSelector({ budget, customBudget, onBudgetSelect, onCustomBudgetChange }: BudgetSelectorProps) {
   return (
     <Box sx={{ mb: 6 }}>
-      <Typography variant="h6" className="font-bold mb-1" sx={{ fontSize: "1.1rem" }}>운송에 월간 얼마를 쓰고 계세요?</Typography>
+      <Typography variant="h6" className="font-bold mb-1" sx={{ fontSize: "20px" }}>운송에 월간 얼마를 쓰고 계세요?</Typography>
       <Typography className="text-[#9CA3AF] text-sm mb-4">대략적인 금액도 괜찮아요! 평소 지출 규모를 선택해 주시면 AI가 비교 리포트를 완성합니다.</Typography>
 
       <Grid container spacing={1.5} sx={{ mb: 2 }}>

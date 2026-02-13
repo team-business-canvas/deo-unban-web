@@ -12,7 +12,7 @@ interface ScheduleSelectorProps {
 export default function ScheduleSelector({ selectedDays, onToggleDay }: ScheduleSelectorProps) {
   return (
     <Box sx={{ mb: 6 }}>
-      <Typography variant="h6" className="font-bold" sx={{ fontSize: "1.1rem" }}>언제부터, 얼마나 자주 운송하세요?</Typography>
+      <Typography variant="h6" className="font-bold" sx={{ fontSize: "20px" }}>언제부터, 얼마나 자주 운송하세요?</Typography>
       <Typography className="text-[#9CA3AF] text-sm mb-4">정확하지 않아도 괜찮아요. 분석을 위해 평소 운송 규모를 알려주세요.</Typography>
 
       <Box className="flex flex-col items-center mb-4">

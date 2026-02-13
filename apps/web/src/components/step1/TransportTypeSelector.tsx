@@ -9,7 +9,7 @@ interface TransportTypeSelectorProps {
 export default function TransportTypeSelector({ transportType, onSelect }: TransportTypeSelectorProps) {
   return (
     <Box sx={{ mb: 6 }}>
-      <Typography variant="h6" className="font-bold mb-4" sx={{ fontSize: "1.1rem" }}>어떤 운송이 필요하세요?</Typography>
+      <Typography variant="h6" className="font-bold mb-4" sx={{ fontSize: "20px" }}>어떤 운송이 필요하세요?</Typography>
       <Grid container spacing={2}>
         <Grid item xs={6}>
           <Box
