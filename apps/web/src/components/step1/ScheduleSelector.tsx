@@ -13,7 +13,7 @@ export default function ScheduleSelector({ transportType, selectedDays, onToggle
   const isRegular = transportType === "regular";
 
   return (
-    <Box sx={{ mb: 6 }}>
+    <Box sx={{ mb: "60px" }}>
       <Typography variant="h6" className="font-bold" sx={{ fontSize: "20px" }}>언제부터, 얼마나 자주 운송하세요?</Typography>
       <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: 4, fontWeight: 500 }}>
         {isRegular ? (

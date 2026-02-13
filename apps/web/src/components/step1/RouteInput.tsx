@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function RouteInput() {
   return (
-    <Box sx={{ mb: 6 }}>
+    <Box sx={{ mb: "60px" }}>
       <Typography variant="h6" className="font-bold mb-1" sx={{ fontSize: "20px" }}>출발지와 도착지를 알려주세요.</Typography>
       <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: 4, fontWeight: 500 }}>자주 이용하시는 구간을 입력하시면 리포트 정확도가 높아져요.</Typography>
 
