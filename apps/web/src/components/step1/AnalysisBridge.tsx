@@ -50,7 +50,7 @@ function RollingNumber() {
           color: "#417DFF",
           fontSize: "16px",
           fontWeight: 700,
-          fontFamily: "monospace",
+          fontFamily: "'Digital-7 Mono', monospace",
           letterSpacing: "0.5px",
         }}
       >
