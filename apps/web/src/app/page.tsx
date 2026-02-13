@@ -71,7 +71,7 @@ export default function Home() {
   };
 
   return (
-    <Container maxWidth="sm" sx={{ py: 4, bgcolor: "#F9FAFB", minHeight: "100vh" }}>
+    <Container sx={{ width: "670px", maxWidth: "670px", mx: "auto", px: 0, py: 4, bgcolor: "transparent", minHeight: "100vh" }}>
       <Stepper step={step} />
       <Box sx={{ bgcolor: step === 3 ? "transparent" : "#fff", p: step === 3 ? 0 : 3, borderRadius: 4 }}>
         {step === 1 && (
