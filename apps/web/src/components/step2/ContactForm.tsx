@@ -1,0 +1,40 @@
+import { Box, TextField, Typography } from "@mui/material";
+import { ContactInfo } from "@/types";
+
+interface ContactFormProps {
+  contactInfo: ContactInfo;
+  onContactChange: (field: keyof ContactInfo, value: string) => void;
+}
+
+const FIELDS: { key: keyof ContactInfo; label: string; placeholder: string }[] = [
+  { key: "name", label: "이름", placeholder: "홍길동" },
+  { key: "company", label: "회사명", placeholder: "씨제이대한통운(주)" },
+  { key: "department", label: "담당 부서", placeholder: "물류운영" },
+  { key: "phone", label: "전화번호", placeholder: "010-1234-5678" },
+  { key: "email", label: "업무 메일 주소", placeholder: "example@company.com" },
+];
+
+export default function ContactForm({ contactInfo, onContactChange }: ContactFormProps) {
+  return (
+    <Box sx={{ mb: 6 }}>
+      <Typography variant="h6" className="font-bold mb-1" sx={{ fontSize: "1.1rem" }}>운임 분석 리포트, 어디로 보내드릴까요?</Typography>
+      <Typography className="text-[#9CA3AF] text-sm mb-6">입력하신 이메일로 분석 결과와 더 운반 소개서를 보내드려요.</Typography>
+
+      <Box className="flex flex-col gap-4">
+        {FIELDS.map((field) => (
+          <Box key={field.key}>
+            <Typography className="text-xs font-bold mb-2">{field.label} <span className="text-red-500">*</span></Typography>
+            <TextField
+              fullWidth
+              placeholder={field.placeholder}
+              variant="outlined"
+              value={contactInfo[field.key]}
+              onChange={(e) => onContactChange(field.key, e.target.value)}
+              sx={{ "& .MuiOutlinedInput-root": { borderRadius: 3 } }}
+            />
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+}

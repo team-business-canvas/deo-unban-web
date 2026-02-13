@@ -1,0 +1,110 @@
+import { Box, Button, Paper, Typography } from "@mui/material";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import { AnalysisResult, ContactInfo } from "@/types";
+import { formatNumber, getBudgetValue } from "@/utils";
+import FareComparisonCards from "./FareComparisonCards";
+import SavingsResult from "./SavingsResult";
+import OptimizationStrategy from "./OptimizationStrategy";
+import CustomerInfoDetail from "./CustomerInfoDetail";
+
+interface Step3Props {
+  budget: string;
+  customBudget: string;
+  analysisResult: AnalysisResult;
+  contactInfo: ContactInfo;
+  transportType: "regular" | "irregular";
+  vehicleType: string;
+  weight: string;
+  selectedDays: string[];
+  onRestart: () => void;
+}
+
+export default function Step3({
+  budget,
+  customBudget,
+  analysisResult,
+  contactInfo,
+  transportType,
+  vehicleType,
+  weight,
+  selectedDays,
+  onRestart,
+}: Step3Props) {
+  const monthlyBudget = getBudgetValue(budget, customBudget);
+  const currentAnnualFare = monthlyBudget * 12;
+  const isSavingsFound = currentAnnualFare > analysisResult.annualTotal;
+  const savingsAmount = currentAnnualFare - analysisResult.annualTotal;
+
+  return (
+    <Box sx={{ pb: 6 }}>
+      <Paper elevation={0} sx={{ p: 4, borderRadius: 5, border: "1px solid #E5E7EB", bgcolor: "#fff", mb: 4 }}>
+        <Typography variant="h5" className="font-bold text-center mb-10">
+          더 운반 <span className="text-[#2563EB]">연간</span> 운임 절감 리포트
+        </Typography>
+
+        <FareComparisonCards
+          currentAnnualFare={currentAnnualFare}
+          monthlyBudget={monthlyBudget}
+          analysisResult={analysisResult}
+        />
+
+        {isSavingsFound ? (
+          <SavingsResult savingsAmount={savingsAmount} />
+        ) : (
+          <OptimizationStrategy />
+        )}
+
+        <Box className="mt-8 text-[9px] text-[#9CA3AF] leading-relaxed">
+          • 본 리포트는 운송 데이터 기반의 AI 알고리즘과 실제 배차 데이터를 분석한 결과입니다.<br />
+          • 입력한 단일 노선 기준의 추정치로, 실제 화물 특성, 조건 등에 따라 변동될 수 있습니다.<br />
+          • 보다 정밀한 분석과 추가 절감액은 더 운반 전문가와 확인해 보세요.
+        </Box>
+      </Paper>
+
+      <Box className="mb-4">
+        <Typography className="text-center text-[#9CA3AF] text-[11px] mb-4">
+          95년 운송 경험의 전문가가 귀사에 맞는 절감 전략을 찾아드려요.
+        </Typography>
+        <Button
+          fullWidth
+          variant="contained"
+          size="large"
+          sx={{
+            py: 2,
+            borderRadius: 2,
+            bgcolor: "#2563EB",
+            fontWeight: "bold",
+            fontSize: "1rem",
+            textTransform: "none",
+            boxShadow: "none",
+            "&:hover": { bgcolor: "#1E40AF", boxShadow: "none" }
+          }}
+        >
+          {isSavingsFound ? "이 조건으로 맞춤 견적 상담 받기" : "전문가에게 정밀 분석 요청하기"}
+        </Button>
+      </Box>
+
+      <Box className="flex items-center justify-center gap-2 mb-10">
+        <MailOutlineIcon className="text-[#2563EB]" fontSize="small" />
+        <Typography className="text-[10px] text-[#4B5563]">지금 보고 계신 리포트를 이메일로도 보내드렸어요. 메일함을 확인해 보세요!</Typography>
+      </Box>
+
+      <CustomerInfoDetail
+        contactInfo={contactInfo}
+        transportType={transportType}
+        vehicleType={vehicleType}
+        weight={weight}
+        annualTrips={selectedDays.length * 52}
+      />
+
+      <Box className="flex justify-center mt-6">
+        <Typography
+          className="text-[#9CA3AF] text-[11px] underline cursor-pointer"
+          onClick={onRestart}
+        >
+          다른 구간도 분석해 보기
+        </Typography>
+      </Box>
+    </Box>
+  );
+}

@@ -1,0 +1,24 @@
+import { Vehicle } from "@/types";
+
+export const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
+
+export const VEHICLES: Vehicle[] = [
+  { id: "cargo", name: "카고", icon: "/icon/cargo.svg" },
+  { id: "wingbody", name: "윙바디", icon: "/icon/wingbody.svg" },
+  { id: "top", name: "탑차", icon: "/icon/top.svg" },
+  { id: "wingbody-cargo", name: "윙바디/카고", icon: "/icon/wingbody-cargo.svg" },
+  { id: "trailer", name: "트레일러", icon: "/icon/trailer.svg" },
+  { id: "damas", name: "다마스", icon: "/icon/damas.svg" },
+  { id: "labo", name: "라보", icon: "/icon/labo.svg" },
+];
+
+export const WEIGHTS = ["1톤", "1.4톤", "2.5톤", "3.5톤", "5톤", "5톤축", "11톤", "18톤", "25톤"];
+
+export const BUDGETS = [
+  "월간 1천만원 미만",
+  "월간 5천만원 미만",
+  "월간 1억원 미만",
+  "월간 5억원 미만",
+  "월간 5억원 이상",
+  "직접 입력",
+];
