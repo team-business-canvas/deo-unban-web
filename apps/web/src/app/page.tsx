@@ -77,7 +77,7 @@ export default function Home() {
     setTimeout(() => {
       setIsAnalyzing(false);
       setStep(2);
-    }, 5000); // 테스트용 5초 (실제 운영 시 1초)
+    }, 1000); // 테스트용 5초 (실제 운영 시 1초)
   };
 
   return (

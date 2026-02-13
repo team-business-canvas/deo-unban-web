@@ -31,7 +31,7 @@ export default function Step1({
   return (
     <>
       <TransportTypeSelector transportType={transportType} onSelect={onTransportTypeChange} />
-      <ScheduleSelector selectedDays={selectedDays} onToggleDay={onToggleDay} />
+      <ScheduleSelector transportType={transportType} selectedDays={selectedDays} onToggleDay={onToggleDay} />
       <RouteInput />
       <VehicleWeightSelector
         vehicleType={vehicleType}
