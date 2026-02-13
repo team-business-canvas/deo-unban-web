@@ -1,3 +1,16 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --font-suit: "SUIT", sans-serif;
+}
+
+html,
+body {
+  font-family: var(--font-suit) !important;
+}
+
+* {
+  font-family: var(--font-suit);
+}

@@ -20,7 +20,7 @@ export default function Stepper({ step }: StepperProps) {
           height: 69,
           display: "flex",
           alignItems: "center",
-          p: 0.75,
+          px: 1,
           borderRadius: 10,
           border: "1px solid #F3F4F6",
           bgcolor: "#fff",
@@ -34,7 +34,7 @@ export default function Stepper({ step }: StepperProps) {
               key={item.id}
               sx={{
                 flex: 1,
-                height: "100%",
+                height: 53,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -54,8 +54,10 @@ export default function Stepper({ step }: StepperProps) {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: "13px",
+                  fontSize: "18px",
                   fontWeight: 700,
+                  lineHeight: 1,
+                  pt: "2px",
                   bgcolor: isActive ? "#fff" : "#374151",
                   color: isActive ? "#2563EB" : "#fff",
                   transition: "all 0.2s ease-in-out",
@@ -65,7 +67,7 @@ export default function Stepper({ step }: StepperProps) {
               </Box>
               <Typography
                 sx={{
-                  fontSize: "0.95rem",
+                  fontSize: "20px",
                   fontWeight: 700,
                   whiteSpace: "nowrap",
                 }}
