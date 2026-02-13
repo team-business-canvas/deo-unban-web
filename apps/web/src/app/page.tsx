@@ -95,7 +95,7 @@ export default function Home() {
       alignItems: 'center'
     }}>
       {!isAnalyzing && <Stepper step={step} />}
-      <Box sx={{ width: '100%', bgcolor: (step === 3 || isAnalyzing) ? "transparent" : "#fff", p: (step === 3 || isAnalyzing) ? 0 : 3, borderRadius: 4 }}>
+      <Box sx={{ width: '100%', bgcolor: (step === 3 || isAnalyzing) ? "transparent" : "#fff", py: (step === 3 || isAnalyzing) ? 0 : 3, px: 0, borderRadius: 4 }}>
         {isAnalyzing && <AnalysisBridge />}
         {!isAnalyzing && step === 1 && (
           <Step1
