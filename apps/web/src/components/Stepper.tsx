@@ -22,7 +22,7 @@ export default function Stepper({ step }: StepperProps) {
           alignItems: "center",
           px: 1,
           borderRadius: 10,
-          border: "1px solid #F3F4F6",
+          border: "1px solid #D9D9D9",
           bgcolor: "#fff",
           boxShadow: "0px 0px 12px 0px rgba(0, 0, 0, 0.10)",
         }}
