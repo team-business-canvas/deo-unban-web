@@ -55,6 +55,7 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
               fontSize: "16px",
               color: "#7C818E",
               mt: 0.5,
+              fontWeight: 500,
             }}
           >
             매주 또는 매월 반복되는 운송
@@ -91,6 +92,7 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
               fontSize: "16px",
               color: "#7C818E",
               mt: 0.5,
+              fontWeight: 500,
             }}
           >
             필요할 때마다 발생하는 운송
