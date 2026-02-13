@@ -18,7 +18,7 @@ export default function ContactForm({ contactInfo, onContactChange }: ContactFor
   return (
     <Box sx={{ mb: 6 }}>
       <Typography variant="h6" className="font-bold mb-1" sx={{ fontSize: "20px" }}>운임 분석 리포트, 어디로 보내드릴까요?</Typography>
-      <Typography className="text-[#9CA3AF] text-sm mb-6">입력하신 이메일로 분석 결과와 더 운반 소개서를 보내드려요.</Typography>
+      <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: 6 }}>입력하신 이메일로 분석 결과와 더 운반 소개서를 보내드려요.</Typography>
 
       <Box className="flex flex-col gap-4">
         {FIELDS.map((field) => (

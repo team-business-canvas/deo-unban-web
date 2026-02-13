@@ -13,7 +13,7 @@ export default function ScheduleSelector({ selectedDays, onToggleDay }: Schedule
   return (
     <Box sx={{ mb: 6 }}>
       <Typography variant="h6" className="font-bold" sx={{ fontSize: "20px" }}>언제부터, 얼마나 자주 운송하세요?</Typography>
-      <Typography className="text-[#9CA3AF] text-sm mb-4">정확하지 않아도 괜찮아요. 분석을 위해 평소 운송 규모를 알려주세요.</Typography>
+      <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: 4 }}>정확하지 않아도 괜찮아요. 분석을 위해 평소 운송 규모를 알려주세요.</Typography>
 
       <Box className="flex flex-col items-center mb-4">
         <CalendarMonthIcon className="text-[#1E293B] mb-1" fontSize="small" />

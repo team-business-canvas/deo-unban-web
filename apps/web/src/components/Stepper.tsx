@@ -12,7 +12,7 @@ export default function Stepper({ step }: StepperProps) {
   ];
 
   return (
-    <Box sx={{ display: "flex", justifyContent: "center", mb: 4, mt: 2 }}>
+    <Box sx={{ display: "flex", justifyContent: "center", mb: "36px", mt: 2 }}>
       <Paper
         elevation={0}
         sx={{
