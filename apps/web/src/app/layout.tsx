@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v14-appRouter";
-import { ThemeProvider } from "@mui/material/styles";
-import CssBaseline from "@mui/material/CssBaseline";
-import theme from "./theme";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import ThemeRegistry from "./ThemeRegistry";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,13 +14,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ko">
-      <body id="__next">
+    <html lang="ko" suppressHydrationWarning>
+      <body id="__next" suppressHydrationWarning>
         <AppRouterCacheProvider>
-          <ThemeProvider theme={theme}>
-            <CssBaseline />
-            {children}
-          </ThemeProvider>
+          <ThemeRegistry>{children}</ThemeRegistry>
         </AppRouterCacheProvider>
       </body>
     </html>
