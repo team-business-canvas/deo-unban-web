@@ -13,4 +13,5 @@ body {
 
 * {
   font-family: var(--font-suit);
+  letter-spacing: 0 !important;
 }
