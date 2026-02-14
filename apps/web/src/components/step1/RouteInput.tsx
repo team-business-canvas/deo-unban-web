@@ -8,8 +8,8 @@ export default function RouteInput() {
       <Typography variant="h6" className="font-bold mb-1" sx={{ fontSize: "20px" }}>출발지와 도착지를 알려주세요.</Typography>
       <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: 4, fontWeight: 500 }}>자주 이용하시는 구간을 입력하시면 리포트 정확도가 높아져요.</Typography>
 
-      <Paper variant="outlined" sx={{ p: 2, borderRadius: 3, borderColor: "#F3F4F6", position: "relative" }}>
-        <Box className="flex flex-col gap-2">
+      <Paper variant="outlined" sx={{ px: "15px", py: "10px", borderRadius: 3, borderColor: "#F3F4F6", position: "relative" }}>
+        <Box className="flex flex-col" sx={{ gap: "10px" }}>
           <TextField
             fullWidth
             variant="standard"
@@ -17,15 +17,25 @@ export default function RouteInput() {
             InputProps={{
               disableUnderline: true,
               startAdornment: (
-                <InputAdornment position="start">
+                <InputAdornment position="start" sx={{ transform: "translateY(-1px)", mr: "15px" }}>
                   <Image src="/icon/origin.svg" alt="origin" width={16} height={16} />
                 </InputAdornment>
               ),
-              sx: { fontSize: "0.9rem", color: "#9CA3AF" }
+              sx: { 
+                fontSize: "18px", 
+                fontWeight: 500,
+                height: "34px",
+                display: "flex",
+                alignItems: "center",
+                "& input": { padding: 0 },
+                "& input::placeholder": {
+                  color: "#9DA2AF",
+                  opacity: 1
+                }
+              }
             }}
-            sx={{ py: 1 }}
           />
-          <Box sx={{ height: "1px", bgcolor: "#F3F4F6", ml: 4 }} />
+          <Box sx={{ height: "1px", bgcolor: "#F3F4F6", mr: "51px" }} />
           <TextField
             fullWidth
             variant="standard"
@@ -33,13 +43,23 @@ export default function RouteInput() {
             InputProps={{
               disableUnderline: true,
               startAdornment: (
-                <InputAdornment position="start">
+                <InputAdornment position="start" sx={{ transform: "translateY(-1px)", mr: "15px" }}>
                   <Image src="/icon/destination.svg" alt="destination" width={16} height={16} />
                 </InputAdornment>
               ),
-              sx: { fontSize: "0.9rem", color: "#9CA3AF" }
+              sx: { 
+                fontSize: "18px", 
+                fontWeight: 500,
+                height: "34px",
+                display: "flex",
+                alignItems: "center",
+                "& input": { padding: 0 },
+                "& input::placeholder": {
+                  color: "#9DA2AF",
+                  opacity: 1
+                }
+              }
             }}
-            sx={{ py: 1 }}
           />
         </Box>
         <IconButton
@@ -48,13 +68,15 @@ export default function RouteInput() {
             right: 16,
             top: "50%",
             transform: "translateY(-50%)",
-            border: "1px solid #E5E7EB",
+            width: "40px",
+            height: "40px",
+            p: 0,
+            border: "none",
             bgcolor: "white",
             "&:hover": { bgcolor: "#F9FAFB" }
           }}
-          size="small"
         >
-          <SwapVertIcon fontSize="small" className="text-[#9CA3AF]" />
+          <Image src="/icon/origin_destination.svg" alt="swap" width={40} height={40} />
         </IconButton>
       </Paper>
     </Box>
