@@ -19,7 +19,7 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
         대략적인 금액도 괜찮아요! 평소 지출 규모를 선택해 주시면 AI가 비교 리포트를 완성합니다.
       </Typography>
 
-      <Grid container spacing={1} sx={{ mb: budget === "직접 입력" ? "10px" : "0" }}>
+      <Grid container columnSpacing={1} rowSpacing={1} sx={{ mb: budget === "직접 입력" ? "8px" : "0" }}>
         {BUDGETS.map((b) => (
           <Grid item xs={6} key={b}>
             <Box
@@ -56,7 +56,7 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
       </Grid>
 
       {budget === "직접 입력" && (
-        <Box sx={{ mt: "10px" }}>
+        <Box sx={{ mt: "8px" }}>
           <TextField
             fullWidth
             variant="outlined"
@@ -81,8 +81,12 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
                 height: "64px",
                 borderRadius: "10px", 
                 bgcolor: "#fff",
-                "& fieldset": { borderColor: "#E8EAEC" },
-                "&.Mui-focused fieldset": { borderColor: "#14235A" },
+                "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E8EAEC" },
+                "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#2563EB" },
+                "&.Mui-focused": {
+                  boxShadow: "0px 0px 0px 3px #2563EB26"
+                },
+                "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2563EB" },
                 "& input": {
                   fontSize: "18px",
                   fontWeight: 600,
@@ -101,8 +105,8 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
       )}
 
       {getBudgetValue(budget, customBudget) > 0 && (
-        <Box sx={{ display: "flex", justifyContent: "end", mt: "10px" }}>
-          <Typography sx={{ color: "#9DA2AF", fontSize: "14px", fontWeight: 500 }}>
+        <Box sx={{ display: "flex", justifyContent: "end", mt: "8px" }}>
+          <Typography sx={{ color: "#7C818E", fontSize: "16px", fontWeight: 500 }}>
             연간 {formatNumber(Math.floor((getBudgetValue(budget, customBudget) * 12) / 10000))} 만원으로 계산돼요.
           </Typography>
         </Box>

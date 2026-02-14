@@ -30,7 +30,17 @@ export default function ContactForm({ contactInfo, onContactChange }: ContactFor
               variant="outlined"
               value={contactInfo[field.key]}
               onChange={(e) => onContactChange(field.key, e.target.value)}
-              sx={{ "& .MuiOutlinedInput-root": { borderRadius: 3 } }}
+              sx={{ 
+                "& .MuiOutlinedInput-root": { 
+                  borderRadius: "10px",
+                  "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E8EAEC" },
+                  "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#2563EB" },
+                  "&.Mui-focused": {
+                    boxShadow: "0px 0px 0px 3px #2563EB26"
+                  },
+                  "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2563EB" },
+                } 
+              }}
             />
           </Box>
         ))}
