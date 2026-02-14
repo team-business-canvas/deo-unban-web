@@ -7,9 +7,10 @@ interface FareComparisonCardsProps {
   currentAnnualFare: number;
   monthlyBudget: number;
   analysisResult: AnalysisResult;
+  onEditClick: () => void;
 }
 
-export default function FareComparisonCards({ currentAnnualFare, monthlyBudget, analysisResult }: FareComparisonCardsProps) {
+export default function FareComparisonCards({ currentAnnualFare, monthlyBudget, analysisResult, onEditClick }: FareComparisonCardsProps) {
   return (
     <Box className="flex items-end justify-center gap-4 mb-6">
       {/* Current Fare Card */}
@@ -31,7 +32,14 @@ export default function FareComparisonCards({ currentAnnualFare, monthlyBudget, 
         >
           <Typography sx={{ color: "#7C818E", fontSize: "16px", fontWeight: 600 }}>현재 연간 운임</Typography>
           <Typography sx={{ fontSize: "32px", fontWeight: 700, display: "flex", alignItems: "center", gap: 1, color: "#323740", whiteSpace: "nowrap" }}>
-            {formatNumber(Math.floor(currentAnnualFare / 10000))}만원 <Image src="/icon/edit.svg" alt="Edit" width={32} height={32} />
+            {formatNumber(Math.floor(currentAnnualFare / 10000))}만원 
+            <Box 
+              component="span" 
+              onClick={onEditClick} 
+              sx={{ cursor: "pointer", display: "flex", alignItems: "center" }}
+            >
+              <Image src="/icon/edit.svg" alt="Edit" width={32} height={32} />
+            </Box>
           </Typography>
           <Typography sx={{ color: "#9DA2AF", fontSize: "12px", fontWeight: 600, mt: "-2px" }}>월간 {formatNumber(monthlyBudget)}원</Typography>
         </Box>

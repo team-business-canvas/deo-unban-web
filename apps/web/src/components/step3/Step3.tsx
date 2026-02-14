@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import Image from "next/image";
 import { AnalysisResult, ContactInfo } from "@/types";
@@ -6,6 +7,7 @@ import FareComparisonCards from "./FareComparisonCards";
 import SavingsResult from "./SavingsResult";
 import OptimizationStrategy from "./OptimizationStrategy";
 import CustomerInfoDetail from "./CustomerInfoDetail";
+import BudgetEditModal from "./BudgetEditModal";
 
 interface Step3Props {
   budget: string;
@@ -17,6 +19,7 @@ interface Step3Props {
   weight: string;
   selectedDays: string[];
   onRestart: () => void;
+  onBudgetUpdate: (budget: string, customBudget: string) => void;
 }
 
 export default function Step3({
@@ -29,7 +32,10 @@ export default function Step3({
   weight,
   selectedDays,
   onRestart,
+  onBudgetUpdate,
 }: Step3Props) {
+  const [showBudgetModal, setShowBudgetModal] = useState(false);
+  
   const monthlyBudget = getBudgetValue(budget, customBudget);
   const currentAnnualFare = monthlyBudget * 12;
   const isSavingsFound = currentAnnualFare > analysisResult.annualTotal;
@@ -65,6 +71,7 @@ export default function Step3({
           currentAnnualFare={currentAnnualFare}
           monthlyBudget={monthlyBudget}
           analysisResult={analysisResult}
+          onEditClick={() => setShowBudgetModal(true)}
         />
 
         {isSavingsFound ? (
@@ -139,6 +146,14 @@ export default function Step3({
           다른 구간도 분석해 보기
         </Typography>
       </Box>
+
+      <BudgetEditModal
+        open={showBudgetModal}
+        onClose={() => setShowBudgetModal(false)}
+        initialBudget={budget}
+        initialCustomBudget={customBudget}
+        onUpdate={onBudgetUpdate}
+      />
     </Box>
   );
 }

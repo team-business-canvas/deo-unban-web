@@ -147,6 +147,10 @@ export default function Home() {
             weight={weight}
             selectedDays={selectedDays}
             onRestart={() => setStep(1)}
+            onBudgetUpdate={(b, c) => {
+              setBudget(b);
+              setCustomBudget(c);
+            }}
           />
         )}
       </Box>
