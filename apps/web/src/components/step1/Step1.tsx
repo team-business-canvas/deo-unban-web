@@ -1,5 +1,5 @@
 import { Box, Button } from "@mui/material";
-import { TransportType } from "@/types";
+import { TransportType, VehicleId } from "@/types";
 import TransportTypeSelector from "./TransportTypeSelector";
 import ScheduleSelector from "./ScheduleSelector";
 import RouteInput from "./RouteInput";
@@ -8,11 +8,11 @@ import VehicleWeightSelector from "./VehicleWeightSelector";
 interface Step1Props {
   transportType: TransportType;
   selectedDays: string[];
-  vehicleType: string;
+  vehicleType: VehicleId;
   weight: string;
   onTransportTypeChange: (type: TransportType) => void;
   onToggleDay: (day: string) => void;
-  onVehicleChange: (id: string) => void;
+  onVehicleChange: (id: VehicleId) => void;
   onWeightChange: (weight: string) => void;
   onNext: () => void;
 }
@@ -43,18 +43,9 @@ export default function Step1({
         <Button
           fullWidth
           variant="contained"
+          color="primary"
           size="large"
           onClick={onNext}
-          sx={{
-            height: "60px",
-            borderRadius: "6px",
-            bgcolor: "#2563EB",
-            fontWeight: 700,
-            fontSize: "20px",
-            textTransform: "none",
-            boxShadow: "none",
-            "&:hover": { bgcolor: "#1E40AF", boxShadow: "none" }
-          }}
         >
           이 조건으로 분석 시작하기
         </Button>

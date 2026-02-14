@@ -1,5 +1,6 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, useTheme } from "@mui/material";
 import { formatNumber } from "@/utils";
+import { DEFAULT_ANNUAL_TRANSPORT_COUNT } from "@/constants";
 
 interface SavingsResultProps {
   savingsAmount: number;
@@ -8,22 +9,24 @@ interface SavingsResultProps {
   transportCount?: number;
 }
 
-export default function SavingsResult({ 
-  savingsAmount, 
-  currentAnnualFare, 
+export default function SavingsResult({
+  savingsAmount,
+  currentAnnualFare,
   optimalAnnualFare,
-  transportCount = 260 // Default fallback if not provided
+  transportCount = DEFAULT_ANNUAL_TRANSPORT_COUNT
 }: SavingsResultProps) {
+  const theme = useTheme();
   const savingsPercent = ((savingsAmount / currentAnnualFare) * 100).toFixed(1);
   const perTripSavings = Math.floor(savingsAmount / transportCount);
 
   return (
-    <Box 
-      sx={{ 
-        bgcolor: "#fff", 
-        p: "32px", 
-        borderRadius: "6px", 
-        border: "1px solid #E8EAEC",
+    <Box
+      sx={{
+        bgcolor: "#fff",
+        p: "32px",
+        borderRadius: "6px",
+        border: 1,
+        borderColor: "border.main",
         display: "flex",
         alignItems: "flex-start",
         justifyContent: "space-between",
@@ -33,34 +36,34 @@ export default function SavingsResult({
     >
       {/* Left Info Section */}
       <Box sx={{ flex: 1, display: "flex", flexDirection: "column", alignSelf: "stretch" }}>
-        <Box sx={{ 
-          bgcolor: "#2563EB1A", 
-          color: "#2563EB", 
-          px: "8px", 
-          py: "6px", 
-          borderRadius: "100px", 
-          display: "inline-block", 
+        <Box sx={{
+          bgcolor: "primary.light",
+          color: "primary.main",
+          px: "8px",
+          py: "6px",
+          borderRadius: "100px",
+          display: "inline-block",
           alignSelf: "flex-start",
-          fontSize: "14px", 
-          fontWeight: 700, 
-          mb: 2 
+          fontSize: "14px",
+          fontWeight: 700,
+          mb: 2
         }}>
           더 운반 최적화
         </Box>
-        <Typography 
-          sx={{ 
-            fontSize: "28px", 
-            fontWeight: 700, 
+        <Typography
+          sx={{
+            fontSize: "28px",
+            fontWeight: 700,
             lineHeight: 1.2,
-            color: "#323740",
+            color: "textGray.primary",
             mb: 0.5,
             mt: "auto"
           }}
         >
-          연간 <span style={{ color: "#2563EB" }}>{formatNumber(Math.floor(savingsAmount / 10000))}만원</span>을<br />
+          연간 <span style={{ color: theme.palette.primary.main }}>{formatNumber(Math.floor(savingsAmount / 10000))}만원</span>을<br />
           아낄 수 있어요.
         </Typography>
-        <Typography sx={{ color: "#7C818E", fontSize: "14px", fontWeight: 600 }}>
+        <Typography sx={{ color: "textGray.tertiary", fontSize: "14px", fontWeight: 600 }}>
           1회 운송 기준 {formatNumber(perTripSavings)}원 절감
         </Typography>
       </Box>
@@ -68,8 +71,8 @@ export default function SavingsResult({
       {/* Right Comparison Section */}
       <Box sx={{ display: "flex", gap: "12px", alignItems: "stretch" }}>
         {/* Current Box */}
-        <Box 
-          sx={{ 
+        <Box
+          sx={{
             width: "162px",
             bgcolor: "#D0E3FF24",
             border: "none",
@@ -81,28 +84,28 @@ export default function SavingsResult({
             justifyContent: "flex-start"
           }}
         >
-          <Box 
-            sx={{ 
-              width: "60px", 
-              height: "98px", // Adjusted to match 110px baseline (12 padding + 98 = 110)
-              bgcolor: "#D9D9D9", 
+          <Box
+            sx={{
+              width: "60px",
+              height: "98px",
+              bgcolor: "#D9D9D9",
               borderRadius: "4px",
               mb: "12px"
-            }} 
+            }}
           />
           <Box sx={{ textAlign: "center", height: "46px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-            <Typography sx={{ fontSize: "16px", fontWeight: 700, color: "#595F6B", lineHeight: 1 }}>
+            <Typography sx={{ fontSize: "16px", fontWeight: 700, color: "textGray.secondary", lineHeight: 1 }}>
               {formatNumber(Math.floor(currentAnnualFare / 10000))}만원
             </Typography>
-            <Typography sx={{ fontSize: "14px", color: "#7C818E", fontWeight: 500, mt: "4px", lineHeight: 1 }}>
+            <Typography sx={{ fontSize: "14px", color: "textGray.tertiary", fontWeight: 500, mt: "4px", lineHeight: 1 }}>
               현재 연간 운임
             </Typography>
           </Box>
         </Box>
 
         {/* Optimal Box */}
-        <Box 
-          sx={{ 
+        <Box
+          sx={{
             width: "162px",
             bgcolor: "#D0E3FF24",
             border: "none",
@@ -114,33 +117,31 @@ export default function SavingsResult({
             justifyContent: "flex-start"
           }}
         >
-          {/* Top Text Section (Exactly 46px high with lineHeight 1) */}
           <Box sx={{ textAlign: "center", mb: "12px", height: "46px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-            <Typography sx={{ fontSize: "16px", fontWeight: 600, color: "#595F6B", mb: 0.5, lineHeight: 1 }}>
+            <Typography sx={{ fontSize: "16px", fontWeight: 600, color: "textGray.secondary", mb: 0.5, lineHeight: 1 }}>
               기존 대비
             </Typography>
             <Typography sx={{ fontSize: "26px", fontWeight: 700, lineHeight: 1 }}>
-              <span style={{ color: "#2563EB" }}>{savingsPercent}%</span> <span style={{ color: "#595F6B" }}>절감</span>
+              <span style={{ color: theme.palette.primary.main }}>{savingsPercent}%</span> <span style={{ color: theme.palette.textGray.secondary }}>절감</span>
             </Typography>
           </Box>
-          
-          {/* Bottom Chart Section */}
+
           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%" }}>
-            <Box 
-              sx={{ 
-                width: "60px", // Matched width
-                height: "40px", 
-                bgcolor: "#2563EB", 
+            <Box
+              sx={{
+                width: "60px",
+                height: "40px",
+                bgcolor: "primary.main",
                 borderRadius: "4px",
                 mb: "12px"
-              }} 
+              }}
             />
 
             <Box sx={{ textAlign: "center", height: "46px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <Typography sx={{ fontSize: "16px", fontWeight: 700, color: "#2563EB", lineHeight: 1 }}>
+              <Typography sx={{ fontSize: "16px", fontWeight: 700, color: "primary.main", lineHeight: 1 }}>
                 {formatNumber(Math.floor(optimalAnnualFare / 10000))}만원
               </Typography>
-              <Typography sx={{ fontSize: "14px", color: "#7C818E", fontWeight: 500, mt: "4px", lineHeight: 1 }}>
+              <Typography sx={{ fontSize: "14px", color: "textGray.tertiary", fontWeight: 500, mt: "4px", lineHeight: 1 }}>
                 더 운반 예상 연간 운임
               </Typography>
             </Box>

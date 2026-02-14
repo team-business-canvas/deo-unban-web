@@ -105,7 +105,7 @@ export default function AnalysisBridge() {
       <Typography
         variant="h6"
         sx={{
-          color: "#7C818E",
+          color: "textGray.tertiary",
           fontWeight: 600,
           fontSize: "18px",
           textAlign: "center",
