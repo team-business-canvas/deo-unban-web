@@ -52,7 +52,7 @@ export default function ScheduleSelector({ transportType, selectedDays, onToggle
       </Box>
 
       {isRegular && (
-        <Paper sx={{ p: "20px", borderRadius: "16px", border: "1px solid #E8EAEC", bgcolor: "#fff", boxShadow: "none" }}>
+        <Paper sx={{ p: "20px", borderRadius: "10px", border: "1px solid #E8EAEC", bgcolor: "#fff", boxShadow: "none" }}>
           <Box className="flex gap-[8px] mb-[16px]">
             {DAYS.map((day) => {
               const isSelected = selectedDays.includes(day);
