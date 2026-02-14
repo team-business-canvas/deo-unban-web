@@ -42,7 +42,7 @@ export default function FareComparisonCards({ currentAnnualFare, monthlyBudget, 
       </Box>
 
       {/* Optimal Fare Card */}
-      <Box sx={{ flex: 1 }}>
+      <Box sx={{ width: "375px" }}>
         {(() => {
           const isSavingsFound = currentAnnualFare > analysisResult.annualTotal;
           const themeColor = isSavingsFound ? "#2563EB" : "#9DA2AF";

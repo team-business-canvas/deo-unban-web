@@ -1,5 +1,5 @@
 import { Box, Button, Paper, Typography } from "@mui/material";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import Image from "next/image";
 import { AnalysisResult, ContactInfo } from "@/types";
 import { formatNumber, getBudgetValue } from "@/utils";
 import FareComparisonCards from "./FareComparisonCards";
@@ -113,8 +113,8 @@ export default function Step3({
       </Box>
 
       <Box className="flex items-center justify-center gap-2 mb-10">
-        <MailOutlineIcon className="text-[#2563EB]" fontSize="small" />
-        <Typography className="text-[10px] text-[#4B5563]">지금 보고 계신 리포트를 이메일로도 보내드렸어요. 메일함을 확인해 보세요!</Typography>
+        <Image src="/icon/mail.svg" alt="Mail" width={20} height={20} style={{ transform: "translateY(-1px)" }} />
+        <Typography sx={{ color: "#595F6B", fontSize: "16px", fontWeight: 500 }}>지금 보고 계신 리포트를 이메일로도 보내드렸어요. 메일함을 확인해 보세요!</Typography>
       </Box>
 
       <CustomerInfoDetail
