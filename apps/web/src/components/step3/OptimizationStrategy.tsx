@@ -29,7 +29,7 @@ export default function OptimizationStrategy() {
               <Box className="flex-1">
                 <Typography className="text-[11px] font-bold" sx={{ color: s.color }}>{s.text}</Typography>
               </Box>
-              <Image src="/logo_v2.svg" alt="icon" width={24} height={24} className="opacity-40" />
+              <Image src="/logo_v2.svg" alt="icon" width={32} height={32} className="opacity-40" />
             </Box>
           </Grid>
         ))}

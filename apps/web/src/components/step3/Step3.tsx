@@ -37,9 +37,27 @@ export default function Step3({
 
   return (
     <Box sx={{ pb: 6 }}>
-      <Paper elevation={0} sx={{ p: 4, borderRadius: 5, border: "1px solid #E5E7EB", bgcolor: "#fff", mb: 4 }}>
-        <Typography variant="h5" className="font-bold text-center mb-10">
-          더 운반 <span className="text-[#2563EB]">연간</span> 운임 절감 리포트
+      <Paper 
+        elevation={0} 
+        sx={{ 
+          p: 4, 
+          borderRadius: "8px", 
+          border: "1px solid #D9D9D9", 
+          boxShadow: "0px 4px 20px 0px #14235A14",
+          bgcolor: "#fff", 
+          mb: 4 
+        }}
+      >
+        <Typography 
+          sx={{ 
+            fontSize: "32px", 
+            fontWeight: 700, 
+            color: "#323740", 
+            textAlign: "center", 
+            mb: "40px" 
+          }}
+        >
+          더 운반 <Box component="span" sx={{ color: "#2563EB" }}>연간</Box> 운임 절감 리포트
         </Typography>
 
         <FareComparisonCards
@@ -49,7 +67,11 @@ export default function Step3({
         />
 
         {isSavingsFound ? (
-          <SavingsResult savingsAmount={savingsAmount} />
+          <SavingsResult 
+            savingsAmount={savingsAmount} 
+            currentAnnualFare={currentAnnualFare}
+            optimalAnnualFare={analysisResult.annualTotal}
+          />
         ) : (
           <OptimizationStrategy />
         )}
