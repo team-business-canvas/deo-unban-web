@@ -72,6 +72,7 @@ export default function Step3({
             savingsAmount={savingsAmount} 
             currentAnnualFare={currentAnnualFare}
             optimalAnnualFare={analysisResult.annualTotal}
+            transportCount={selectedDays.length * 52}
           />
         ) : (
           <OptimizationStrategy />
