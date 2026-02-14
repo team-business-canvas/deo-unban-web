@@ -15,10 +15,10 @@ export default function SavingsResult({ savingsAmount, currentAnnualFare, optima
       <Box className="mb-4">
         <Box className="bg-[#D1E9FF] text-[#2563EB] px-2 py-1 rounded inline-block text-[10px] font-bold mb-3">더 운반 최적화</Box>
         <Typography variant="h5" className="font-bold mb-1">
-          연간 약 <span className="text-[#2563EB]">{formatNumber(Math.floor(savingsAmount / 10000))}만원</span>을<br />
+          연간 <span className="text-[#2563EB]">{formatNumber(Math.floor(savingsAmount / 10000))}만원</span>을<br />
           아낄 수 있어요.
         </Typography>
-        <Typography className="text-[#9CA3AF] text-xs">기존 대비 약 {savingsPercent}% 절감된 운임이에요.</Typography>
+        <Typography className="text-[#9CA3AF] text-xs">기존 대비 {savingsPercent}% 절감된 운임이에요.</Typography>
       </Box>
 
       <Box className="flex justify-around items-end h-32 mt-8">

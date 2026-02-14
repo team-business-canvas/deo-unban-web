@@ -17,22 +17,23 @@ export default function FareComparisonCards({ currentAnnualFare, monthlyBudget, 
         <Box 
           sx={{ 
             bgcolor: "#F9FAFB", 
-            p: 3, 
+            py: "78px",
+            px: 3, 
             borderRadius: "8px", 
             width: "100%", 
             display: "flex", 
             flexDirection: "column", 
             alignItems: "center", 
-            minHeight: "180px", 
             justifyContent: "center", 
-            position: "relative" 
+            position: "relative",
+            gap: 0
           }}
         >
-          <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: 1, fontWeight: 600 }}>현재 연간 운임</Typography>
-          <Typography sx={{ fontSize: "32px", fontWeight: 700, display: "flex", alignItems: "center", gap: 1, color: "#323740" }}>
-            약 {formatNumber(Math.floor(currentAnnualFare / 10000))}만원 <Image src="/icon/edit.svg" alt="Edit" width={32} height={32} />
+          <Typography sx={{ color: "#7C818E", fontSize: "16px", fontWeight: 600 }}>현재 연간 운임</Typography>
+          <Typography sx={{ fontSize: "32px", fontWeight: 700, display: "flex", alignItems: "center", gap: 1, color: "#323740", whiteSpace: "nowrap" }}>
+            {formatNumber(Math.floor(currentAnnualFare / 10000))}만원 <Image src="/icon/edit.svg" alt="Edit" width={32} height={32} />
           </Typography>
-          <Typography sx={{ color: "#9DA2AF", fontSize: "12px", mt: 0.5, fontWeight: 600 }}>월간 {formatNumber(monthlyBudget)}원</Typography>
+          <Typography sx={{ color: "#9DA2AF", fontSize: "12px", fontWeight: 600, mt: "-2px" }}>월간 {formatNumber(monthlyBudget)}원</Typography>
         </Box>
       </Box>
 
@@ -44,25 +45,42 @@ export default function FareComparisonCards({ currentAnnualFare, monthlyBudget, 
       <Box sx={{ flex: 1 }}>
         <Box 
           sx={{ 
-            border: "2px solid #2563EB", 
+            bgcolor: "#2563EB",
+            border: "none", 
             borderRadius: "8px", 
             overflow: "hidden", 
-            boxShadow: "0px 4px 12px rgba(37, 99, 235, 0.15)" 
+            boxShadow: "0px 10px 20px 0px #2563EB14",
+            display: "flex",
+            flexDirection: "column"
           }}
         >
-          <Box sx={{ bgcolor: "#2563EB", color: "white", textAlign: "center", py: 1 }}>
-            <Typography sx={{ fontSize: "14px", fontWeight: 700 }}>더 운반 AI 최적 운임</Typography>
+          <Box sx={{ color: "white", display: "flex", alignItems: "center", justifyContent: "center", py: "6px", minHeight: "32px" }}>
+            <Typography sx={{ fontSize: "16px", fontWeight: 600, lineHeight: 1, transform: "translateY(1px)" }}>더 운반 AI 최적 운임</Typography>
           </Box>
-          <Box sx={{ bgcolor: "#fff", p: 3, display: "flex", flexDirection: "column", alignItems: "center", minHeight: "148px", justifyContent: "center" }}>
-            <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: 1, fontWeight: 600 }}>예상 연간 운임</Typography>
-            <Typography sx={{ fontSize: "32px", fontWeight: 700, color: "#1E293B" }}>
-              약 {formatNumber(Math.floor(analysisResult.annualTotal / 10000))}만원
+          <Box 
+            sx={{ 
+              bgcolor: "#fff", 
+              border: "1px solid #2563EB",
+              borderRadius: "6px", 
+              p: "20px",
+              display: "flex", 
+              flexDirection: "column", 
+              alignItems: "center", 
+              justifyContent: "center",
+              gap: 0
+            }}
+          >
+            <Typography sx={{ color: "#7C818E", fontSize: "16px", fontWeight: 600 }}>예상 연간 운임</Typography>
+            <Typography sx={{ fontSize: "32px", fontWeight: 700, color: "#323740", whiteSpace: "nowrap" }}>
+              {formatNumber(Math.floor(analysisResult.annualTotal / 10000))}만원
             </Typography>
-            <Typography sx={{ color: "#9DA2AF", fontSize: "12px", mt: 0.5, fontWeight: 600 }}>월간 {formatNumber(analysisResult.optimalMonthlyFare)}원</Typography>
-            <Divider sx={{ width: '80%', my: 2 }} />
-            <Typography sx={{ color: "#9CA3AF", fontSize: "14px", mb: 0.5, fontWeight: 500 }}>예상 1회 운송 비용</Typography>
-            <Typography sx={{ fontSize: "20px", fontWeight: 700, color: "#323740" }}>{formatNumber(511000)}원</Typography>
-            <Typography sx={{ color: "#9CA3AF", fontSize: "12px", mt: 0.5 }}>최소 434,350원 ~ 최대 587,650원</Typography>
+            <Typography sx={{ color: "#9DA2AF", fontSize: "12px", fontWeight: 600, mt: "-2px" }}>월간 {formatNumber(analysisResult.optimalMonthlyFare)}원</Typography>
+            
+            <Divider sx={{ width: '100%', my: "10px", borderColor: "#F1F5F9" }} />
+            
+            <Typography sx={{ color: "#7C818E", fontSize: "16px", fontWeight: 600 }}>예상 1회 운송 비용</Typography>
+            <Typography sx={{ fontSize: "32px", fontWeight: 700, color: "#323740" }}>{formatNumber(511000)}원</Typography>
+            <Typography sx={{ color: "#9DA2AF", fontSize: "12px", fontWeight: 600, mt: "-2px" }}>최소 434,350원 ~ 최대 587,650원</Typography>
           </Box>
         </Box>
       </Box>

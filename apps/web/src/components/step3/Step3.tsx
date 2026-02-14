@@ -40,7 +40,8 @@ export default function Step3({
       <Paper 
         elevation={0} 
         sx={{ 
-          p: 4, 
+          py: "32px",
+          px: "28px",
           borderRadius: "8px", 
           border: "1px solid #D9D9D9", 
           boxShadow: "0px 4px 20px 0px #14235A14",
