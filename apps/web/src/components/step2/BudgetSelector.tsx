@@ -81,6 +81,7 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
                 height: "64px",
                 borderRadius: "10px", 
                 bgcolor: "#fff",
+                pr: "20px",
                 "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E8EAEC" },
                 "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#2563EB" },
                 "&.Mui-focused": {
@@ -88,6 +89,7 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
                 },
                 "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2563EB" },
                 "& input": {
+                  padding: "16.5px 0 16.5px 20px",
                   fontSize: "18px",
                   fontWeight: 600,
                   color: "#323740",
