@@ -1,4 +1,4 @@
-import { Box, Grid, Paper, Typography } from "@mui/material";
+import { Box, Divider, Paper, Typography } from "@mui/material";
 import { ContactInfo } from "@/types";
 import { VEHICLES } from "@/constants";
 
@@ -31,31 +31,62 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
   ];
 
   return (
-    <Paper elevation={0} sx={{ p: 4, borderRadius: 3, border: "1px solid #F3F4F6", bgcolor: "#fff" }}>
-      <Grid container spacing={4}>
-        <Grid item xs={6}>
-          <Typography className="font-bold text-sm mb-4">고객 정보</Typography>
-          <Box className="flex flex-col gap-3">
-            {customerFields.map((item) => (
-              <Box key={item.label} className="flex justify-between items-start gap-4">
-                <Typography className="text-[#9CA3AF] text-[11px] whitespace-nowrap">{item.label}</Typography>
-                <Typography className="text-[11px] text-right font-medium">{item.value}</Typography>
-              </Box>
-            ))}
-          </Box>
-        </Grid>
-        <Grid item xs={6}>
-          <Typography className="font-bold text-sm mb-4">분석 조건</Typography>
-          <Box className="flex flex-col gap-3">
-            {analysisFields.map((item) => (
-              <Box key={item.label} className="flex justify-between items-start gap-4">
-                <Typography className="text-[#9CA3AF] text-[11px] whitespace-nowrap">{item.label}</Typography>
-                <Typography className="text-[11px] text-right font-medium">{item.value}</Typography>
-              </Box>
-            ))}
-          </Box>
-        </Grid>
-      </Grid>
+    <Paper 
+      elevation={0} 
+      sx={{ 
+        p: "24px", 
+        borderRadius: "8px", 
+        bgcolor: "#F9FAFB", 
+        display: "flex", 
+        position: "relative"
+      }}
+    >
+      {/* Customer Info Section */}
+      <Box sx={{ flex: 1, p: "8px" }}>
+        <Typography 
+          sx={{ 
+            fontSize: "16px", 
+            fontWeight: 700, 
+            color: "#323740", 
+            mb: "24px" 
+          }}
+        >
+          고객 정보
+        </Typography>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+          {customerFields.map((item) => (
+            <Box key={item.label} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <Typography sx={{ color: "#9DA2AF", fontSize: "16px", fontWeight: 600 }}>{item.label}</Typography>
+              <Typography sx={{ color: "#595F6B", fontSize: "16px", fontWeight: 500, textAlign: "right" }}>{item.value}</Typography>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+
+      {/* Vertical Divider */}
+      <Divider orientation="vertical" flexItem sx={{ borderColor: "#E5E7EB", mx: "20px" }} />
+
+      {/* Analysis Conditions Section */}
+      <Box sx={{ flex: 1, p: "8px" }}>
+        <Typography 
+          sx={{ 
+            fontSize: "16px", 
+            fontWeight: 700, 
+            color: "#323740", 
+            mb: "24px" 
+          }}
+        >
+          분석 조건
+        </Typography>
+        <Box sx={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+          {analysisFields.map((item) => (
+            <Box key={item.label} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <Typography sx={{ color: "#9DA2AF", fontSize: "16px", fontWeight: 600 }}>{item.label}</Typography>
+              <Typography sx={{ color: "#595F6B", fontSize: "16px", fontWeight: 500, textAlign: "right" }}>{item.value}</Typography>
+            </Box>
+          ))}
+        </Box>
+      </Box>
     </Paper>
   );
 }

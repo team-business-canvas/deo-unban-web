@@ -87,7 +87,7 @@ export default function Step3({
         </Box>
       </Paper>
 
-      <Box className="mb-4">
+      <Box sx={{ mb: "40px" }}>
         {!isSavingsFound && (
           <Typography sx={{ textAlign: "center", color: "#7C818E", fontSize: "16px", fontWeight: 500, mb: 2 }}>
             95년 운송 경험의 전문가가 귀사에 맞는 절감 전략을 찾아드려요.
@@ -125,10 +125,16 @@ export default function Step3({
         annualTrips={selectedDays.length * 52}
       />
 
-      <Box className="flex justify-center mt-6">
+      <Box sx={{ display: "flex", justifyContent: "center", mt: "40px" }}>
         <Typography
-          className="text-[#9CA3AF] text-[11px] underline cursor-pointer"
           onClick={onRestart}
+          sx={{ 
+            color: "#7C818E", 
+            fontSize: "18px", 
+            fontWeight: 600, 
+            textDecoration: "underline", 
+            cursor: "pointer" 
+          }}
         >
           다른 구간도 분석해 보기
         </Typography>
