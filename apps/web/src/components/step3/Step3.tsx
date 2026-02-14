@@ -78,17 +78,21 @@ export default function Step3({
           <OptimizationStrategy />
         )}
 
-        <Box className="mt-8 text-[9px] text-[#9CA3AF] leading-relaxed">
-          • 본 리포트는 운송 데이터 기반의 AI 알고리즘과 실제 배차 데이터를 분석한 결과입니다.<br />
-          • 입력한 단일 노선 기준의 추정치로, 실제 화물 특성, 조건 등에 따라 변동될 수 있습니다.<br />
-          • 보다 정밀한 분석과 추가 절감액은 더 운반 전문가와 확인해 보세요.
+        <Box sx={{ mt: "40px" }}>
+          <Typography sx={{ color: "#9DA2AF", fontSize: "14px", fontWeight: 500, lineHeight: 1.6 }}>
+            • 본 리포트는 운송 데이터 기반의 AI 알고리즘과 실제 배차 데이터를 분석한 결과입니다.<br />
+            • 입력한 단일 노선 기준의 추정치로, 실제 화물 특성, 조건 등에 따라 변동될 수 있습니다.<br />
+            • 보다 정밀한 분석과 추가 절감액은 더 운반 전문가와 확인해 보세요.
+          </Typography>
         </Box>
       </Paper>
 
       <Box className="mb-4">
-        <Typography className="text-center text-[#9CA3AF] text-[11px] mb-4">
-          95년 운송 경험의 전문가가 귀사에 맞는 절감 전략을 찾아드려요.
-        </Typography>
+        {!isSavingsFound && (
+          <Typography className="text-center text-[#9CA3AF] text-[11px] mb-4">
+            95년 운송 경험의 전문가가 귀사에 맞는 절감 전략을 찾아드려요.
+          </Typography>
+        )}
         <Button
           fullWidth
           variant="contained"

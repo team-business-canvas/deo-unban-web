@@ -28,7 +28,7 @@ export default function SavingsResult({
         alignItems: "flex-start",
         justifyContent: "space-between",
         gap: 4,
-        mt: 8
+        mt: "28px"
       }}
     >
       {/* Left Info Section */}
