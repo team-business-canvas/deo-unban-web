@@ -15,6 +15,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko" suppressHydrationWarning>
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/static/suit.css"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.cdnfonts.com/css/digital-7-mono"
+        />
+      </head>
       <body id="__next" suppressHydrationWarning>
         <AppRouterCacheProvider>
           <ThemeRegistry>{children}</ThemeRegistry>
