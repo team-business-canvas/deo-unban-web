@@ -8,7 +8,7 @@ export default function RouteInput() {
       <Typography variant="h6" className="font-bold mb-1" sx={{ fontSize: "20px" }}>출발지와 도착지를 알려주세요.</Typography>
       <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: "20px", fontWeight: 500 }}>자주 이용하시는 구간을 입력하시면 리포트 정확도가 높아져요.</Typography>
 
-      <Paper variant="outlined" sx={{ px: "15px", py: "10px", borderRadius: 3, borderColor: "#F3F4F6", position: "relative" }}>
+      <Paper variant="outlined" sx={{ px: "15px", py: "10px", borderRadius: 3, borderColor: "#E8EAEC", position: "relative" }}>
         <Box className="flex flex-col" sx={{ gap: "10px" }}>
           <TextField
             fullWidth
@@ -35,7 +35,7 @@ export default function RouteInput() {
               }
             }}
           />
-          <Box sx={{ height: "1px", bgcolor: "#F3F4F6", mr: "51px" }} />
+          <Box sx={{ height: "1px", bgcolor: "#E8EAEC", mr: "51px" }} />
           <TextField
             fullWidth
             variant="standard"
