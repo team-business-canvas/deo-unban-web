@@ -21,7 +21,7 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
 
   const analysisFields = [
     { label: "출발지", value: "서울특별시 강남구 테헤란로 152" },
-    { label: "도착지", value: "서울특별시 강남구 강남대로 396" },
+    { label: "도착지", value: "서울특별시 강남구 테헤란로 152" },
     { label: "총 거리", value: "145km" },
     { label: "소요 시간", value: "약 1시간 20분" },
     { label: "운송 유형", value: transportType === "regular" ? "정기" : "비정기" },
@@ -55,9 +55,13 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
         </Typography>
         <Box sx={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           {customerFields.map((item) => (
-            <Box key={item.label} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <Typography sx={{ color: "#9DA2AF", fontSize: "16px", fontWeight: 600 }}>{item.label}</Typography>
-              <Typography sx={{ color: "#595F6B", fontSize: "16px", fontWeight: 500, textAlign: "right" }}>{item.value}</Typography>
+            <Box key={item.label} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
+              <Typography sx={{ color: "#9DA2AF", fontSize: "16px", fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}>
+                {item.label}
+              </Typography>
+              <Typography sx={{ color: "#595F6B", fontSize: "16px", fontWeight: 500, textAlign: "right", flex: 1 }}>
+                {item.value}
+              </Typography>
             </Box>
           ))}
         </Box>
@@ -80,9 +84,13 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
         </Typography>
         <Box sx={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           {analysisFields.map((item) => (
-            <Box key={item.label} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <Typography sx={{ color: "#9DA2AF", fontSize: "16px", fontWeight: 600 }}>{item.label}</Typography>
-              <Typography sx={{ color: "#595F6B", fontSize: "16px", fontWeight: 500, textAlign: "right" }}>{item.value}</Typography>
+            <Box key={item.label} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
+              <Typography sx={{ color: "#9DA2AF", fontSize: "16px", fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}>
+                {item.label}
+              </Typography>
+              <Typography sx={{ color: "#595F6B", fontSize: "16px", fontWeight: 500, textAlign: "right", flex: 1 }}>
+                {item.value}
+              </Typography>
             </Box>
           ))}
         </Box>
