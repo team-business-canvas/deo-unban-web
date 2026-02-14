@@ -89,7 +89,7 @@ export default function Step3({
 
       <Box className="mb-4">
         {!isSavingsFound && (
-          <Typography className="text-center text-[#9CA3AF] text-[11px] mb-4">
+          <Typography sx={{ textAlign: "center", color: "#7C818E", fontSize: "16px", fontWeight: 500, mb: 2 }}>
             95년 운송 경험의 전문가가 귀사에 맞는 절감 전략을 찾아드려요.
           </Typography>
         )}

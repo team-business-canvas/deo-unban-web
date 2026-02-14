@@ -1,9 +1,10 @@
 import { Box, Typography } from "@mui/material";
+import Image from "next/image";
 
 const STRATEGIES = [
-  { icon: "\u{1F4B0}", color: "#059669", bgColor: "#ECFDF5", text: "복화, 밀크런 적용 시 추가 절감 가능" },
-  { icon: "\u{1F4CB}", color: "#DB2777", bgColor: "#FFF1F2", text: "물량 규모에 따른 계약 할인" },
-  { icon: "\u{1F69A}", color: "#EA580C", bgColor: "#FFF7ED", text: "노선 최적화를 통한 비용 절감" },
+  { icon: "/icon/icon_a.svg", width: 42, height: 43, color: "#12A177", bgColor: "#ECFDF5", text: <>복화, 밀크런 적용 시<br />추가 절감 가능</> },
+  { icon: "/icon/icon_b.svg", width: 60, height: 59, color: "#EE3B72", bgColor: "#FFF1F2", text: <>물량 규모에 따른<br />계약 할인</> },
+  { icon: "/icon/icon_c.svg", width: 54, height: 35, color: "#EE6114", bgColor: "#FFF7ED", text: <>노선 최적화를 통한<br />비용 절감</> },
 ];
 
 export default function OptimizationStrategy() {
@@ -14,6 +15,7 @@ export default function OptimizationStrategy() {
         p: "32px", 
         borderRadius: "6px", 
         border: "1px solid #E8EAEC",
+        boxShadow: "0px 10px 20px 0px #2563EB14",
         display: "flex",
         alignItems: "flex-start",
         justifyContent: "space-between",
@@ -38,12 +40,12 @@ export default function OptimizationStrategy() {
           더 운반 최적화
         </Box>
         
-        <Box sx={{ mt: "auto" }}>
+        <Box sx={{ mt: "50px" }}>
           <Typography 
             sx={{ 
               color: "#7C818E", 
-              fontSize: "14px", 
-              fontWeight: 600,
+              fontSize: "16px", 
+              fontWeight: 500,
               mb: 0.5
             }}
           >
@@ -51,13 +53,23 @@ export default function OptimizationStrategy() {
           </Typography>
           <Typography 
             sx={{ 
-              fontSize: "28px", 
+              fontSize: "20px", 
               fontWeight: 700, 
-              lineHeight: 1.2,
-              color: "#323740"
+              lineHeight: 1.4,
+              color: "#323740",
+              mb: 0.5
             }}
           >
-            여기에 맞춤형 운영 전략을 더하면<br />
+            여기에 맞춤형 운영 전략을 더하면
+          </Typography>
+          <Typography 
+            sx={{ 
+              fontSize: "32px", 
+              fontWeight: 700, 
+              lineHeight: 1.2,
+              color: "#16171B"
+            }}
+          >
             <span style={{ color: "#2563EB" }}>추가 절감</span>이 가능해요.
           </Typography>
         </Box>
@@ -70,18 +82,20 @@ export default function OptimizationStrategy() {
             key={idx}
             sx={{ 
               bgcolor: s.bgColor,
-              p: "16px 20px",
+              p: "12px 20px",
+              pb: idx === 1 ? 0 : "12px",
               borderRadius: "10px",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              height: "80px"
+              height: "64px",
+              overflow: "hidden"
             }}
           >
             <Typography 
               sx={{ 
-                fontSize: "18px", 
-                fontWeight: 700, 
+                fontSize: "16px", 
+                fontWeight: 600, 
                 color: s.color,
                 lineHeight: 1.3,
                 maxWidth: "180px"
@@ -89,15 +103,21 @@ export default function OptimizationStrategy() {
             >
               {s.text}
             </Typography>
-            <Box sx={{ fontSize: "32px", opacity: 0.8 }}>
-              {s.icon}
+            <Box sx={{ 
+              alignSelf: idx === 1 ? "flex-end" : "center", 
+              height: idx === 1 ? "59px" : "auto", 
+              display: "flex", 
+              alignItems: "flex-end",
+              transform: idx === 1 ? "translateX(10px)" : "none"
+            }}>
+              <Image src={s.icon} alt="Strategy Icon" width={s.width} height={s.height} style={{ opacity: 0.9 }} />
             </Box>
           </Box>
         ))}
         <Typography 
           sx={{ 
             fontSize: "14px", 
-            color: "#7C818E", 
+            color: "#9DA2AF", 
             fontWeight: 500, 
             textAlign: "right",
             mt: 1
