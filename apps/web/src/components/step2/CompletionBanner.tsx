@@ -9,7 +9,7 @@ export default function CompletionBanner() {
         sx={{
           py: "30px",
           px: 4,
-          borderRadius: 4,
+          borderRadius: "10px",
           bgcolor: "#14235A",
           color: "white",
           display: "flex",
