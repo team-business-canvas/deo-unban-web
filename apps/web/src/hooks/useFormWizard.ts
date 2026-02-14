@@ -16,6 +16,9 @@ export function useFormWizard() {
   const [vehicleType, setVehicleType] = useState<VehicleId>("cargo");
   const [weight, setWeight] = useState("1톤");
 
+  const [departure, setDeparture] = useState("");
+  const [destination, setDestination] = useState("");
+
   const [budget, setBudget] = useState("");
   const [customBudget, setCustomBudget] = useState("");
   const [contactInfo, setContactInfo] = useState<ContactInfo>({
@@ -100,6 +103,8 @@ export function useFormWizard() {
     selectedDays,
     vehicleType,
     weight,
+    departure,
+    destination,
     budget,
     customBudget,
     contactInfo,
@@ -108,6 +113,8 @@ export function useFormWizard() {
     // Setters
     setTransportType,
     setWeight,
+    setDeparture,
+    setDestination,
     setBudget,
     setCustomBudget,
     // Handlers

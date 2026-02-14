@@ -24,6 +24,10 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.cdnfonts.com/css/digital-7-mono"
         />
+        <script
+          src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"
+          async
+        />
       </head>
       <body id="__next" suppressHydrationWarning>
         <AppRouterCacheProvider>
