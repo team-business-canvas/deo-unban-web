@@ -9,7 +9,7 @@ interface TransportTypeSelectorProps {
 export default function TransportTypeSelector({ transportType, onSelect }: TransportTypeSelectorProps) {
   return (
     <Box sx={{ mb: "60px" }}>
-      <Typography variant="h6" className="font-bold mb-4" sx={{ fontSize: "20px" }}>
+      <Typography sx={{ fontSize: "20px", fontWeight: 700, mb: "20px" }}>
         어떤 운송이 필요하세요?
       </Typography>
       <Box
