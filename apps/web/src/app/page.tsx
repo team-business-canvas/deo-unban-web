@@ -8,6 +8,7 @@ import Step1 from "@/components/step1/Step1";
 import Step2 from "@/components/step2/Step2";
 import Step3 from "@/components/step3/Step3";
 import AnalysisBridge from "@/components/step1/AnalysisBridge";
+import { VEHICLE_WEIGHT_RULES } from "@/constants";
 
 export default function Home() {
   const [step, setStep] = useState(1);
@@ -16,7 +17,7 @@ export default function Home() {
   const [transportType, setTransportType] = useState<TransportType>("regular");
   const [selectedDays, setSelectedDays] = useState<string[]>(["월"]);
   const [vehicleType, setVehicleType] = useState("cargo");
-  const [weight, setWeight] = useState("2.5톤");
+  const [weight, setWeight] = useState("1톤");
 
   const [budget, setBudget] = useState("");
   const [customBudget, setCustomBudget] = useState("");
@@ -80,6 +81,14 @@ export default function Home() {
     }, 1000); // 테스트용 5초 (실제 운영 시 1초)
   };
 
+  const handleVehicleChange = (newVehicleId: string) => {
+    setVehicleType(newVehicleId);
+    const validWeights = VEHICLE_WEIGHT_RULES[newVehicleId];
+    if (validWeights && !validWeights.includes(weight)) {
+      setWeight(validWeights[0]);
+    }
+  };
+
   return (
     <Container sx={{ 
       width: "670px", 
@@ -105,7 +114,7 @@ export default function Home() {
             weight={weight}
             onTransportTypeChange={setTransportType}
             onToggleDay={toggleDay}
-            onVehicleChange={setVehicleType}
+            onVehicleChange={handleVehicleChange}
             onWeightChange={setWeight}
             onNext={handleStep1Next}
           />
