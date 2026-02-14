@@ -45,7 +45,7 @@ export default function AgreementSection({ agreements, onAgreementChange }: Agre
           }
           label={<Typography sx={{ fontSize: "16px", fontWeight: 600, color: "#16171B" }}>운임 분석 리포트를 확인하려면 동의가 필요해요</Typography>}
         />
-        <Box sx={{ pl: "32px", display: "flex", flexDirection: "column", gap: "4px", mt: "4px" }}>
+        <Box sx={{ pl: "32px", display: "flex", flexDirection: "column", gap: 0, mt: 0 }}>
           <FormControlLabel
             sx={{ m: 0, gap: 0 }}
             control={
