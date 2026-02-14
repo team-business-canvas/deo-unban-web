@@ -19,7 +19,7 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
         대략적인 금액도 괜찮아요! 평소 지출 규모를 선택해 주시면 AI가 비교 리포트를 완성합니다.
       </Typography>
 
-      <Grid container spacing={1} sx={{ mb: "10px" }}>
+      <Grid container spacing={1} sx={{ mb: budget === "직접 입력" ? "10px" : "0" }}>
         {BUDGETS.map((b) => (
           <Grid item xs={6} key={b}>
             <Box
@@ -62,10 +62,18 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
             variant="outlined"
             placeholder="월간 기준 금액을 입력하세요."
             value={customBudget}
-            onChange={(e) => onCustomBudgetChange(e.target.value)}
+            onChange={(e) => {
+              const val = e.target.value.replace(/[^0-9]/g, "");
+              if (val === "") {
+                onCustomBudgetChange("");
+              } else {
+                const formatted = Number(val).toLocaleString();
+                onCustomBudgetChange(formatted);
+              }
+            }}
             InputProps={{
               endAdornment: (
-                <Typography sx={{ color: "#9DA2AF", fontSize: "18px", fontWeight: 500 }}>
+                <Typography sx={{ color: "#7C818E", fontSize: "18px", fontWeight: 600, ml: "8px" }}>
                   원
                 </Typography>
               ),
@@ -73,18 +81,30 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
                 height: "64px",
                 borderRadius: "10px", 
                 bgcolor: "#fff",
-                fontSize: "18px",
                 "& fieldset": { borderColor: "#E8EAEC" },
                 "&.Mui-focused fieldset": { borderColor: "#14235A" },
-                "& input::placeholder": { color: "#9DA2AF", opacity: 1 }
+                "& input": {
+                  fontSize: "18px",
+                  fontWeight: 600,
+                  color: "#323740",
+                  textAlign: "right"
+                },
+                "& input::placeholder": { 
+                  color: "#9DA2AF", 
+                  opacity: 1,
+                  textAlign: "left"
+                }
               }
             }}
           />
-          <Box sx={{ display: "flex", justifyContent: "end", mt: "10px" }}>
-            <Typography sx={{ color: "#9DA2AF", fontSize: "14px", fontWeight: 500 }}>
-              연간 {formatNumber(getBudgetValue(budget, customBudget) * 12)}원으로 계산돼요.
-            </Typography>
-          </Box>
+        </Box>
+      )}
+
+      {getBudgetValue(budget, customBudget) > 0 && (
+        <Box sx={{ display: "flex", justifyContent: "end", mt: "10px" }}>
+          <Typography sx={{ color: "#9DA2AF", fontSize: "14px", fontWeight: 500 }}>
+            연간 {formatNumber(Math.floor((getBudgetValue(budget, customBudget) * 12) / 10000))} 만원으로 계산돼요.
+          </Typography>
         </Box>
       )}
     </Box>

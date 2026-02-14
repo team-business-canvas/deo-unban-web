@@ -17,7 +17,7 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
           bgcolor: "#F4F6F8",
           p: 0.8,
           borderRadius: "10px",
-          border: "1px solid #EDEDED",
+          border: "1px solid #E8EAEC",
           display: "flex",
           gap: 0.8,
           height: 96,
@@ -38,7 +38,7 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
             transition: "all 0.2s ease",
             bgcolor: transportType === "regular" ? "#fff" : "transparent",
             boxShadow: transportType === "regular" ? "0px 2px 8px rgba(0, 0, 0, 0.05)" : "none",
-            border: transportType === "regular" ? "1px solid #EDEDED" : "1px solid transparent",
+            border: transportType === "regular" ? "1px solid #E8EAEC" : "1px solid transparent",
           }}
         >
           <Typography
@@ -75,7 +75,7 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
             transition: "all 0.2s ease",
             bgcolor: transportType === "irregular" ? "#fff" : "transparent",
             boxShadow: transportType === "irregular" ? "0px 2px 8px rgba(0, 0, 0, 0.05)" : "none",
-            border: transportType === "irregular" ? "1px solid #EDEDED" : "1px solid transparent",
+            border: transportType === "irregular" ? "1px solid #E8EAEC" : "1px solid transparent",
           }}
         >
           <Typography

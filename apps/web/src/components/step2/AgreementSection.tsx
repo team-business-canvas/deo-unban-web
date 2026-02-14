@@ -8,7 +8,7 @@ interface AgreementSectionProps {
 
 export default function AgreementSection({ agreements, onAgreementChange }: AgreementSectionProps) {
   return (
-    <Paper variant="outlined" sx={{ p: 3, borderRadius: 4, borderColor: "#F3F4F6", mb: 6 }}>
+    <Paper variant="outlined" sx={{ p: 3, borderRadius: "10px", borderColor: "#E8EAEC", mb: 6 }}>
       <FormControlLabel
         control={<Checkbox checked={agreements.all} onChange={() => onAgreementChange("all")} />}
         label={<Typography className="text-sm font-bold">운임 분석 리포트를 확인하려면 동의가 필요해요</Typography>}
