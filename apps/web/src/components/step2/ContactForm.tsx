@@ -23,8 +23,8 @@ export default function ContactForm({ contactInfo, onContactChange }: ContactFor
       <Box sx={{ display: "flex", flexDirection: "column", gap: "25px" }}>
         {FIELDS.map((field) => (
           <Box key={field.key}>
-            <Typography sx={{ fontSize: "16px", fontWeight: 600, color: "#16171B", mb: "12px" }}>
-              {field.label} <Box component="span" sx={{ color: "#EF4444" }}>*</Box>
+            <Typography sx={{ fontSize: "16px", fontWeight: 600, color: "#16171B", mb: "12px", display: "flex", alignItems: "center" }}>
+              {field.label} <Box component="span" sx={{ color: "#EF4444", ml: "4px", transform: "translateY(3px)" }}>*</Box>
             </Typography>
             <TextField
               fullWidth
@@ -44,7 +44,7 @@ export default function ContactForm({ contactInfo, onContactChange }: ContactFor
                   "& input": {
                     padding: "16.5px 20px",
                     fontSize: "18px",
-                    fontWeight: 500,
+                    fontWeight: 600,
                     color: "#323740",
                   },
                   "& input::placeholder": { 

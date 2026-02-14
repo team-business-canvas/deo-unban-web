@@ -97,6 +97,8 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
                 },
                 "& input::placeholder": { 
                   color: "#9DA2AF", 
+                  fontSize: "18px",
+                  fontWeight: 500,
                   opacity: 1,
                   textAlign: "left"
                 }
