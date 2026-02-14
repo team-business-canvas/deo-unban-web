@@ -1,3 +1,11 @@
 name = "unban-api"
 main = "src/index.ts"
 compatibility_date = "2024-09-09"
+
+# Rate Limiting configuration
+# Run `npx wrangler rate-limit namespace create unban-rate-limiter` to get an ID
+# and replace "YOUR_NAMESPACE_ID" below with the actual ID.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001" # Placeholder ID
+simple = { limit = 60, period = 60 }
