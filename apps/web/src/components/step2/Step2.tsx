@@ -49,11 +49,11 @@ export default function Step2({
           onClick={onSubmit}
           disabled={loading}
           sx={{
-            py: 2,
-            borderRadius: 2,
+            height: "60px",
+            borderRadius: "6px",
             bgcolor: "#2563EB",
-            fontWeight: "bold",
-            fontSize: "1rem",
+            fontWeight: 700,
+            fontSize: "20px",
             textTransform: "none",
             boxShadow: "none",
             "&:hover": { bgcolor: "#1E40AF", boxShadow: "none" }
@@ -61,7 +61,7 @@ export default function Step2({
         >
           {loading ? "분석 중..." : "운임 절감액, 지금 바로 확인하기"}
         </Button>
-        <Typography className="text-center text-[#9CA3AF] text-[10px] mt-4">
+        <Typography sx={{ textAlign: "center", color: "#7C818E", fontSize: "16px", fontWeight: 500, mt: "20px" }}>
           더 운반 AI가 분석한 N만 건 이상의 실제 배차 데이터 기준이에요
         </Typography>
       </Box>

@@ -46,7 +46,7 @@ export default function Step1({
           size="large"
           onClick={onNext}
           sx={{
-            py: 2,
+            height: "60px",
             borderRadius: "6px",
             bgcolor: "#2563EB",
             fontWeight: 700,

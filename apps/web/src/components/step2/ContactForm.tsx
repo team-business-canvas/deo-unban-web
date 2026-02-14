@@ -35,6 +35,7 @@ export default function ContactForm({ contactInfo, onContactChange }: ContactFor
               sx={{ 
                 "& .MuiOutlinedInput-root": { 
                   borderRadius: "10px",
+                  height: "48px",
                   "& .MuiOutlinedInput-notchedOutline": { borderColor: "#E8EAEC" },
                   "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#2563EB" },
                   "&.Mui-focused": {
@@ -42,10 +43,12 @@ export default function ContactForm({ contactInfo, onContactChange }: ContactFor
                   },
                   "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2563EB" },
                   "& input": {
-                    padding: "16.5px 20px",
+                    padding: "0 20px",
+                    height: "48px",
                     fontSize: "18px",
                     fontWeight: 600,
                     color: "#323740",
+                    boxSizing: "border-box"
                   },
                   "& input::placeholder": { 
                     color: "#9DA2AF", 

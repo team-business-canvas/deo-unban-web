@@ -25,7 +25,7 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
             <Box
               onClick={() => onBudgetSelect(b)}
               sx={{
-                height: "64px",
+                height: "60px",
                 px: "20px",
                 borderRadius: "10px",
                 border: "1px solid",
@@ -78,7 +78,7 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
                 </Typography>
               ),
               sx: { 
-                height: "64px",
+                height: "60px",
                 borderRadius: "10px", 
                 bgcolor: "#fff",
                 pr: "20px",
@@ -89,11 +89,13 @@ export default function BudgetSelector({ budget, customBudget, onBudgetSelect, o
                 },
                 "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#2563EB" },
                 "& input": {
-                  padding: "16.5px 0 16.5px 20px",
+                  padding: "0 0 0 20px",
                   fontSize: "18px",
                   fontWeight: 600,
                   color: "#323740",
-                  textAlign: "right"
+                  textAlign: "right",
+                  height: "60px",
+                  boxSizing: "border-box"
                 },
                 "& input::placeholder": { 
                   color: "#9DA2AF", 
