@@ -70,11 +70,11 @@ export default function Step3({
           variant="contained"
           size="large"
           sx={{
-            py: 2,
-            borderRadius: 2,
+            height: "60px",
+            borderRadius: "6px",
             bgcolor: "#2563EB",
-            fontWeight: "bold",
-            fontSize: "1rem",
+            fontWeight: 700,
+            fontSize: "20px",
             textTransform: "none",
             boxShadow: "none",
             "&:hover": { bgcolor: "#1E40AF", boxShadow: "none" }

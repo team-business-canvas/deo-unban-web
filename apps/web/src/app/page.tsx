@@ -91,8 +91,8 @@ export default function Home() {
 
   return (
     <Container sx={{ 
-      width: "670px", 
-      maxWidth: "670px", 
+      width: step === 3 ? "800px" : "670px", 
+      maxWidth: step === 3 ? "800px" : "670px", 
       mx: "auto", 
       px: 0, 
       py: 4, 
@@ -103,7 +103,11 @@ export default function Home() {
       justifyContent: isAnalyzing ? 'center' : 'flex-start',
       alignItems: 'center'
     }}>
-      {!isAnalyzing && <Stepper step={step} />}
+      {!isAnalyzing && (
+        <Box sx={{ width: "100%", maxWidth: "670px", mx: "auto" }}>
+          <Stepper step={step} />
+        </Box>
+      )}
       <Box sx={{ width: '100%', bgcolor: (step === 3 || isAnalyzing) ? "transparent" : "#fff", py: (step === 3 || isAnalyzing) ? 0 : 3, px: 0, borderRadius: 4 }}>
         {isAnalyzing && <AnalysisBridge />}
         {!isAnalyzing && step === 1 && (

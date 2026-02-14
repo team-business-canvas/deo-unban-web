@@ -1,6 +1,6 @@
 import { Box, Divider, Typography } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import Image from "next/image";
 import { AnalysisResult } from "@/types";
 import { formatNumber } from "@/utils";
 
@@ -25,7 +25,7 @@ export default function FareComparisonCards({ currentAnnualFare, monthlyBudget, 
       </Box>
 
       <Box className="h-[180px] flex items-center">
-        <ArrowForwardIcon className="text-[#E5E7EB]" />
+        <Image src="/icon/arrow_right.svg" alt="Arrow" width={32} height={32} />
       </Box>
 
       {/* Optimal Fare Card */}
