@@ -1,11 +1,11 @@
 import { Box, Divider, Paper, Typography } from "@mui/material";
-import { ContactInfo } from "@/types";
+import { ContactInfo, VehicleId } from "@/types";
 import { VEHICLES } from "@/constants";
 
 interface CustomerInfoDetailProps {
   contactInfo: ContactInfo;
   transportType: "regular" | "irregular";
-  vehicleType: string;
+  vehicleType: VehicleId;
   weight: string;
   annualTrips: number;
 }
@@ -31,24 +31,24 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
   ];
 
   return (
-    <Paper 
-      elevation={0} 
-      sx={{ 
-        p: "24px", 
-        borderRadius: "8px", 
-        bgcolor: "#F9FAFB", 
-        display: "flex", 
+    <Paper
+      elevation={0}
+      sx={{
+        p: "24px",
+        borderRadius: "8px",
+        bgcolor: "surface.light",
+        display: "flex",
         position: "relative"
       }}
     >
       {/* Customer Info Section */}
       <Box sx={{ flex: 1, p: "8px" }}>
-        <Typography 
-          sx={{ 
-            fontSize: "16px", 
-            fontWeight: 700, 
-            color: "#323740", 
-            mb: "24px" 
+        <Typography
+          sx={{
+            fontSize: "16px",
+            fontWeight: 700,
+            color: "textGray.primary",
+            mb: "24px"
           }}
         >
           고객 정보
@@ -56,10 +56,10 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
         <Box sx={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           {customerFields.map((item) => (
             <Box key={item.label} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
-              <Typography sx={{ color: "#9DA2AF", fontSize: "16px", fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}>
+              <Typography sx={{ color: "textGray.placeholder", fontSize: "16px", fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}>
                 {item.label}
               </Typography>
-              <Typography sx={{ color: "#595F6B", fontSize: "16px", fontWeight: 500, textAlign: "right", flex: 1 }}>
+              <Typography sx={{ color: "textGray.secondary", fontSize: "16px", fontWeight: 500, textAlign: "right", flex: 1 }}>
                 {item.value}
               </Typography>
             </Box>
@@ -72,12 +72,12 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
 
       {/* Analysis Conditions Section */}
       <Box sx={{ flex: 1, p: "8px" }}>
-        <Typography 
-          sx={{ 
-            fontSize: "16px", 
-            fontWeight: 700, 
-            color: "#323740", 
-            mb: "24px" 
+        <Typography
+          sx={{
+            fontSize: "16px",
+            fontWeight: 700,
+            color: "textGray.primary",
+            mb: "24px"
           }}
         >
           분석 조건
@@ -85,10 +85,10 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
         <Box sx={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           {analysisFields.map((item) => (
             <Box key={item.label} sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px" }}>
-              <Typography sx={{ color: "#9DA2AF", fontSize: "16px", fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}>
+              <Typography sx={{ color: "textGray.placeholder", fontSize: "16px", fontWeight: 600, whiteSpace: "nowrap", flexShrink: 0 }}>
                 {item.label}
               </Typography>
-              <Typography sx={{ color: "#595F6B", fontSize: "16px", fontWeight: 500, textAlign: "right", flex: 1 }}>
+              <Typography sx={{ color: "textGray.secondary", fontSize: "16px", fontWeight: 500, textAlign: "right", flex: 1 }}>
                 {item.value}
               </Typography>
             </Box>

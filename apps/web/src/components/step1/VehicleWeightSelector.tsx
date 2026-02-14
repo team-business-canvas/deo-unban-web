@@ -1,11 +1,12 @@
 import { Box, Grid, Typography } from "@mui/material";
 import Image from "next/image";
 import { VEHICLES, WEIGHTS, VEHICLE_WEIGHT_RULES } from "@/constants";
+import { VehicleId } from "@/types";
 
 interface VehicleWeightSelectorProps {
-  vehicleType: string;
+  vehicleType: VehicleId;
   weight: string;
-  onVehicleSelect: (id: string) => void;
+  onVehicleSelect: (id: VehicleId) => void;
   onWeightSelect: (weight: string) => void;
 }
 
@@ -22,40 +23,44 @@ export default function VehicleWeightSelector({ vehicleType, weight, onVehicleSe
         {VEHICLES.map((v) => (
           <Grid item xs={3} key={v.id}>
             <Box
-              className="cursor-pointer transition-all flex flex-col items-center"
               onClick={() => onVehicleSelect(v.id)}
               sx={{
+                cursor: "pointer",
+                transition: "all 0.2s ease",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
                 borderRadius: "10px",
                 height: "130px",
                 pt: "8px",
                 justifyContent: "flex-start",
-                bgcolor: vehicleType === v.id ? "#192352" : "#fff",
+                bgcolor: vehicleType === v.id ? "navy.main" : "#fff",
                 border: "1px solid",
-                borderColor: vehicleType === v.id ? "#192352" : "#E8EAEC",
-                "&:hover": { 
-                  borderColor: vehicleType === v.id ? "#192352" : "#D1D5DB" 
+                borderColor: vehicleType === v.id ? "navy.main" : "border.main",
+                "&:hover": {
+                  borderColor: vehicleType === v.id ? "navy.main" : "border.hover"
                 }
               }}
             >
-              <Box className="relative w-[112px] h-[84px] mb-[4px]">
+              <Box sx={{ position: "relative", width: 112, height: 84, mb: "4px" }}>
                 <Image
                   src={v.icon}
                   alt={v.name}
                   fill
-                  style={{ 
-                    objectFit: "contain", 
-                    filter: vehicleType === v.id 
-                      ? "brightness(0) invert(1)" 
-                      : "invert(58%) sepia(6%) saturate(634%) hue-rotate(187deg) brightness(88%) contrast(88%)" 
+                  style={{
+                    objectFit: "contain",
+                    filter: vehicleType === v.id
+                      ? "brightness(0) invert(1)"
+                      : "invert(58%) sepia(6%) saturate(634%) hue-rotate(187deg) brightness(88%) contrast(88%)"
                   }}
                 />
               </Box>
-              <Typography 
-                sx={{ 
-                  fontSize: "18px", 
-                  fontWeight: vehicleType === v.id ? 600 : 500, 
+              <Typography
+                sx={{
+                  fontSize: "18px",
+                  fontWeight: vehicleType === v.id ? 600 : 500,
                   textAlign: "center",
-                  color: vehicleType === v.id ? "#FFFFFF" : "#595F6B"
+                  color: vehicleType === v.id ? "navy.contrastText" : "textGray.secondary"
                 }}
               >
                 {v.name}
@@ -65,29 +70,34 @@ export default function VehicleWeightSelector({ vehicleType, weight, onVehicleSe
         ))}
       </Grid>
 
-      <Box sx={{ height: "1px", bgcolor: "#E8EAEC", mb: "20px" }} />
+      <Box sx={{ height: "1px", bgcolor: "border.main", mb: "20px" }} />
 
       <Grid container columnSpacing="15px" rowSpacing="10px">
         {allowedWeights.map((w) => (
           <Grid item xs={3} key={w}>
             <Box
-              className="cursor-pointer transition-all flex items-center justify-center h-[48px]"
               onClick={() => onWeightSelect(w)}
               sx={{
+                cursor: "pointer",
+                transition: "all 0.2s ease",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                height: "48px",
                 borderRadius: "10px",
-                bgcolor: weight === w ? "#192352" : "#fff",
+                bgcolor: weight === w ? "navy.main" : "#fff",
                 border: "1px solid",
-                borderColor: weight === w ? "#192352" : "#E8EAEC",
-                "&:hover": { 
-                  borderColor: weight === w ? "#192352" : "#D1D5DB" 
+                borderColor: weight === w ? "navy.main" : "border.main",
+                "&:hover": {
+                  borderColor: weight === w ? "navy.main" : "border.hover"
                 }
               }}
             >
-              <Typography 
-                sx={{ 
-                  fontSize: "18px", 
+              <Typography
+                sx={{
+                  fontSize: "18px",
                   fontWeight: weight === w ? 600 : 500,
-                  color: weight === w ? "#FFFFFF" : "#595F6B"
+                  color: weight === w ? "navy.contrastText" : "textGray.secondary"
                 }}
               >
                 {w}

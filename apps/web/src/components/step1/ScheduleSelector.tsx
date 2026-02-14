@@ -15,7 +15,7 @@ export default function ScheduleSelector({ transportType, selectedDays, onToggle
   return (
     <Box sx={{ mb: "60px" }}>
       <Typography sx={{ fontSize: "20px", fontWeight: 700, mb: "8px" }}>언제부터, 얼마나 자주 운송하세요?</Typography>
-      <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: "20px", fontWeight: 500 }}>
+      <Typography sx={{ color: "textGray.tertiary", fontSize: "16px", mb: "20px", fontWeight: 500 }}>
         {isRegular ? (
           "정확하지 않아도 괜찮아요. 분석을 위해 평소 운송 규모를 알려주세요."
         ) : (
@@ -26,7 +26,7 @@ export default function ScheduleSelector({ transportType, selectedDays, onToggle
         )}
       </Typography>
 
-      <Box className="flex flex-col items-center mb-4">
+      <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", mb: 2 }}>
         <Box sx={{ mb: "7px", lineHeight: 0 }}>
           <Image
             src="/icon/calendar_fill.svg"
@@ -35,10 +35,10 @@ export default function ScheduleSelector({ transportType, selectedDays, onToggle
             height={24}
           />
         </Box>
-        <Typography sx={{ height: "20px", lineHeight: "20px", fontSize: "16px", color: "#7C818E", fontWeight: 500, mb: "5px", display: "flex", alignItems: "center" }}>
+        <Typography sx={{ height: "20px", lineHeight: "20px", fontSize: "16px", color: "textGray.tertiary", fontWeight: 500, mb: "5px", display: "flex", alignItems: "center" }}>
           <Box component="span" sx={{ fontSize: "20px", mr: "2px", transform: "translateY(4px)" }}>*</Box>첫 운송 예정 월
         </Typography>
-        <Box className="flex items-center gap-[40px]">
+        <Box sx={{ display: "flex", alignItems: "center", gap: "40px" }}>
           <IconButton size="small" sx={{ p: 0 }}>
             <Image src="/icon/left.svg" alt="Previous" width={24} height={24} />
           </IconButton>
@@ -52,8 +52,8 @@ export default function ScheduleSelector({ transportType, selectedDays, onToggle
       </Box>
 
       {isRegular && (
-        <Paper sx={{ p: "20px", borderRadius: "10px", border: "1px solid #E8EAEC", bgcolor: "#fff", boxShadow: "none" }}>
-          <Box className="flex gap-[8px] mb-[16px]">
+        <Paper sx={{ p: "20px", borderRadius: "10px", border: 1, borderColor: "border.main", bgcolor: "#fff", boxShadow: "none" }}>
+          <Box sx={{ display: "flex", gap: "8px", mb: "16px" }}>
             {DAYS.map((day) => {
               const isSelected = selectedDays.includes(day);
               return (
@@ -69,9 +69,10 @@ export default function ScheduleSelector({ transportType, selectedDays, onToggle
                     borderRadius: "24px",
                     cursor: "pointer",
                     transition: "all 0.2s ease",
-                    bgcolor: isSelected ? "#192352" : "#fff",
-                    color: isSelected ? "#fff" : "#595F6B",
-                    border: `1px solid ${isSelected ? "#192352" : "#E8EAEC"}`,
+                    bgcolor: isSelected ? "navy.main" : "#fff",
+                    color: isSelected ? "#fff" : "textGray.secondary",
+                    border: "1px solid",
+                    borderColor: isSelected ? "navy.main" : "border.main",
                   }}
                 >
                   <Typography sx={{ fontSize: "18px", fontWeight: 600 }}>{day}</Typography>
@@ -79,10 +80,10 @@ export default function ScheduleSelector({ transportType, selectedDays, onToggle
               );
             })}
           </Box>
-          <Box sx={{ height: "1px", bgcolor: "#E8EAEC", mb: "16px" }} />
-          <Box className="flex justify-end items-center">
-            <Typography sx={{ color: "#9DA2AF", fontSize: "18px", fontWeight: 600 }}>
-              주 {selectedDays.length}회 x 52주 = <Box component="span" sx={{ fontWeight: 600, color: "#16171B" }}>연간 {selectedDays.length * 52}회</Box>로 계산돼요
+          <Box sx={{ height: "1px", bgcolor: "border.main", mb: "16px" }} />
+          <Box sx={{ display: "flex", justifyContent: "flex-end", alignItems: "center" }}>
+            <Typography sx={{ color: "textGray.placeholder", fontSize: "18px", fontWeight: 600 }}>
+              주 {selectedDays.length}회 x 52주 = <Box component="span" sx={{ fontWeight: 600, color: "textGray.heading" }}>연간 {selectedDays.length * 52}회</Box>로 계산돼요
             </Typography>
           </Box>
         </Paper>

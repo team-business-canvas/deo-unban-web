@@ -1,4 +1,4 @@
-import { Box, Grid, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { TransportType } from "@/types";
 
 interface TransportTypeSelectorProps {
@@ -14,10 +14,11 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
       </Typography>
       <Box
         sx={{
-          bgcolor: "#F4F6F8",
+          bgcolor: "surface.medium",
           p: 0.8,
           borderRadius: "10px",
-          border: "1px solid #E8EAEC",
+          border: 1,
+          borderColor: "border.main",
           display: "flex",
           gap: 0.8,
           height: 96,
@@ -38,14 +39,15 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
             transition: "all 0.2s ease",
             bgcolor: transportType === "regular" ? "#fff" : "transparent",
             boxShadow: transportType === "regular" ? "0px 2px 8px rgba(0, 0, 0, 0.05)" : "none",
-            border: transportType === "regular" ? "1px solid #E8EAEC" : "1px solid transparent",
+            border: "1px solid",
+            borderColor: transportType === "regular" ? "border.main" : "transparent",
           }}
         >
           <Typography
             sx={{
               fontWeight: 600,
               fontSize: "18px",
-              color: transportType === "regular" ? "#1E293B" : "#7C818E",
+              color: transportType === "regular" ? "#1E293B" : "textGray.tertiary",
             }}
           >
             정기
@@ -53,7 +55,7 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
           <Typography
             sx={{
               fontSize: "16px",
-              color: "#7C818E",
+              color: "textGray.tertiary",
               mt: 0.5,
               fontWeight: 500,
             }}
@@ -75,14 +77,15 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
             transition: "all 0.2s ease",
             bgcolor: transportType === "irregular" ? "#fff" : "transparent",
             boxShadow: transportType === "irregular" ? "0px 2px 8px rgba(0, 0, 0, 0.05)" : "none",
-            border: transportType === "irregular" ? "1px solid #E8EAEC" : "1px solid transparent",
+            border: "1px solid",
+            borderColor: transportType === "irregular" ? "border.main" : "transparent",
           }}
         >
           <Typography
             sx={{
               fontWeight: 600,
               fontSize: "18px",
-              color: transportType === "irregular" ? "#1E293B" : "#7C818E",
+              color: transportType === "irregular" ? "#1E293B" : "textGray.tertiary",
             }}
           >
             비정기
@@ -90,7 +93,7 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
           <Typography
             sx={{
               fontSize: "16px",
-              color: "#7C818E",
+              color: "textGray.tertiary",
               mt: 0.5,
               fontWeight: 500,
             }}
@@ -102,4 +105,3 @@ export default function TransportTypeSelector({ transportType, onSelect }: Trans
     </Box>
   );
 }
-

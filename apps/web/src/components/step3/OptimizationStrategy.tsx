@@ -1,4 +1,4 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, useTheme } from "@mui/material";
 import Image from "next/image";
 
 const STRATEGIES = [
@@ -8,13 +8,16 @@ const STRATEGIES = [
 ];
 
 export default function OptimizationStrategy() {
+  const theme = useTheme();
+
   return (
-    <Box 
-      sx={{ 
-        bgcolor: "#fff", 
-        p: "32px", 
-        borderRadius: "6px", 
-        border: "1px solid #E8EAEC",
+    <Box
+      sx={{
+        bgcolor: "#fff",
+        p: "32px",
+        borderRadius: "6px",
+        border: 1,
+        borderColor: "border.main",
         boxShadow: "0px 10px 20px 0px #2563EB14",
         display: "flex",
         alignItems: "flex-start",
@@ -25,52 +28,52 @@ export default function OptimizationStrategy() {
     >
       {/* Left Info Section */}
       <Box sx={{ flex: 1, display: "flex", flexDirection: "column", alignSelf: "stretch" }}>
-        <Box sx={{ 
-          bgcolor: "#2563EB1A", 
-          color: "#2563EB", 
-          px: "8px", 
-          py: "6px", 
-          borderRadius: "100px", 
-          display: "inline-block", 
+        <Box sx={{
+          bgcolor: "primary.light",
+          color: "primary.main",
+          px: "8px",
+          py: "6px",
+          borderRadius: "100px",
+          display: "inline-block",
           alignSelf: "flex-start",
-          fontSize: "14px", 
-          fontWeight: 700, 
-          mb: 2 
+          fontSize: "14px",
+          fontWeight: 700,
+          mb: 2
         }}>
           더 운반 최적화
         </Box>
-        
+
         <Box sx={{ mt: "50px" }}>
-          <Typography 
-            sx={{ 
-              color: "#7C818E", 
-              fontSize: "16px", 
+          <Typography
+            sx={{
+              color: "textGray.tertiary",
+              fontSize: "16px",
               fontWeight: 500,
               mb: 0.5
             }}
           >
             이미 합리적인 운임을 유지하고 계시네요!
           </Typography>
-          <Typography 
-            sx={{ 
-              fontSize: "20px", 
-              fontWeight: 700, 
+          <Typography
+            sx={{
+              fontSize: "20px",
+              fontWeight: 700,
               lineHeight: 1.4,
-              color: "#323740",
+              color: "textGray.primary",
               mb: 0.5
             }}
           >
             여기에 맞춤형 운영 전략을 더하면
           </Typography>
-          <Typography 
-            sx={{ 
-              fontSize: "32px", 
-              fontWeight: 700, 
+          <Typography
+            sx={{
+              fontSize: "32px",
+              fontWeight: 700,
               lineHeight: 1.2,
-              color: "#16171B"
+              color: "textGray.heading"
             }}
           >
-            <span style={{ color: "#2563EB" }}>추가 절감</span>이 가능해요.
+            <span style={{ color: theme.palette.primary.main }}>추가 절감</span>이 가능해요.
           </Typography>
         </Box>
       </Box>
@@ -78,9 +81,9 @@ export default function OptimizationStrategy() {
       {/* Right Strategy Section */}
       <Box sx={{ width: "296px", display: "flex", flexDirection: "column", gap: "10px" }}>
         {STRATEGIES.map((s, idx) => (
-          <Box 
+          <Box
             key={idx}
-            sx={{ 
+            sx={{
               bgcolor: s.bgColor,
               p: "12px 20px",
               pb: idx === 1 ? 0 : "12px",
@@ -92,10 +95,10 @@ export default function OptimizationStrategy() {
               overflow: "hidden"
             }}
           >
-            <Typography 
-              sx={{ 
-                fontSize: "16px", 
-                fontWeight: 600, 
+            <Typography
+              sx={{
+                fontSize: "16px",
+                fontWeight: 600,
                 color: s.color,
                 lineHeight: 1.3,
                 maxWidth: "180px"
@@ -103,10 +106,10 @@ export default function OptimizationStrategy() {
             >
               {s.text}
             </Typography>
-            <Box sx={{ 
-              alignSelf: idx === 1 ? "flex-end" : "center", 
-              height: idx === 1 ? "59px" : "auto", 
-              display: "flex", 
+            <Box sx={{
+              alignSelf: idx === 1 ? "flex-end" : "center",
+              height: idx === 1 ? "59px" : "auto",
+              display: "flex",
               alignItems: "flex-end",
               transform: idx === 1 ? "translateX(10px)" : "none"
             }}>
@@ -114,11 +117,11 @@ export default function OptimizationStrategy() {
             </Box>
           </Box>
         ))}
-        <Typography 
-          sx={{ 
-            fontSize: "14px", 
-            color: "#9DA2AF", 
-            fontWeight: 500, 
+        <Typography
+          sx={{
+            fontSize: "14px",
+            color: "textGray.placeholder",
+            fontWeight: 500,
             textAlign: "right",
             mt: 1
           }}

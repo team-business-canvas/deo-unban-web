@@ -56,8 +56,8 @@ export default function Stepper({ step }: StepperProps) {
                 gap: 1.5,
                 px: 2,
                 borderRadius: 10,
-                bgcolor: isActive ? "#2563EB" : "transparent",
-                color: isActive ? "#fff" : "#374151",
+                bgcolor: isActive ? "primary.main" : "transparent",
+                color: isActive ? "#fff" : "textGray.stepper",
                 transition: "all 0.2s ease-in-out",
                 position: "relative"
               }}
@@ -74,15 +74,14 @@ export default function Stepper({ step }: StepperProps) {
                   fontWeight: 700,
                   lineHeight: 1,
                   pt: "2px",
-                  bgcolor: isActive ? "#fff" : "#374151",
-                  color: isActive ? "#2563EB" : "#fff",
+                  bgcolor: isActive ? "#fff" : "textGray.stepper",
+                  color: isActive ? "primary.main" : "#fff",
                   transition: "all 0.2s ease-in-out",
-                  position: "relative" // Add relative for accurate tooltip positioning
+                  position: "relative"
                 }}
               >
                 {item.id}
 
-                {/* Tooltip centered over the number circle */}
                 {item.id === 3 && showTooltip && (
                   <Box
                     sx={{
@@ -100,7 +99,7 @@ export default function Stepper({ step }: StepperProps) {
                   >
                     <Box
                       sx={{
-                        bgcolor: "#2563EB",
+                        bgcolor: "primary.main",
                         color: "white",
                         px: "16px",
                         py: "8px",
@@ -118,7 +117,7 @@ export default function Stepper({ step }: StepperProps) {
                           transform: "translateX(-50%)",
                           borderWidth: "8px",
                           borderStyle: "solid",
-                          borderColor: "#2563EB transparent transparent transparent"
+                          borderColor: (theme) => `${theme.palette.primary.main} transparent transparent transparent`
                         }
                       }}
                     >
@@ -143,5 +142,3 @@ export default function Stepper({ step }: StepperProps) {
     </Box>
   );
 }
-
-

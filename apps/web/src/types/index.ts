@@ -1,5 +1,7 @@
 export type TransportType = "regular" | "irregular";
 
+export type VehicleId = "cargo" | "wingbody" | "top" | "wingbody-cargo" | "trailer" | "damas" | "labo";
+
 export interface Agreements {
   all: boolean;
   privacy: boolean;
@@ -12,7 +14,7 @@ export interface AnalysisResult {
 }
 
 export interface Vehicle {
-  id: string;
+  id: VehicleId;
   name: string;
   icon: string;
 }
