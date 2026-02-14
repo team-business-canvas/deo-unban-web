@@ -7,17 +7,30 @@ interface BudgetSelectorProps {
   customBudget: string;
   onBudgetSelect: (budget: string) => void;
   onCustomBudgetChange: (value: string) => void;
+  hideHeader?: boolean;
+  sx?: any;
 }
 
-export default function BudgetSelector({ budget, customBudget, onBudgetSelect, onCustomBudgetChange }: BudgetSelectorProps) {
+export default function BudgetSelector({ 
+  budget, 
+  customBudget, 
+  onBudgetSelect, 
+  onCustomBudgetChange,
+  hideHeader = false,
+  sx = {}
+}: BudgetSelectorProps) {
   return (
-    <Box sx={{ mb: "60px" }}>
-      <Typography sx={{ fontSize: "20px", fontWeight: 700, mb: "8px" }}>
-        운송에 월간 얼마를 쓰고 계세요?
-      </Typography>
-      <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: "20px", fontWeight: 500 }}>
-        대략적인 금액도 괜찮아요! 평소 지출 규모를 선택해 주시면 AI가 비교 리포트를 완성합니다.
-      </Typography>
+    <Box sx={{ mb: hideHeader ? 0 : "60px", ...sx }}>
+      {!hideHeader && (
+        <>
+          <Typography sx={{ fontSize: "20px", fontWeight: 700, mb: "8px" }}>
+            운송에 월간 얼마를 쓰고 계세요?
+          </Typography>
+          <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: "20px", fontWeight: 500 }}>
+            대략적인 금액도 괜찮아요! 평소 지출 규모를 선택해 주시면 AI가 비교 리포트를 완성합니다.
+          </Typography>
+        </>
+      )}
 
       <Grid container columnSpacing={1} rowSpacing={1} sx={{ mb: budget === "직접 입력" ? "8px" : "0" }}>
         {BUDGETS.map((b) => (
