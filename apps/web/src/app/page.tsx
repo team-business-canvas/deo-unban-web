@@ -90,21 +90,20 @@ export default function Home() {
   };
 
   return (
-    <Container sx={{ 
-      width: step === 3 ? "800px" : "670px", 
-      maxWidth: step === 3 ? "800px" : "670px", 
-      mx: "auto", 
-      px: 0, 
-      py: 4, 
-      bgcolor: "transparent", 
-      minHeight: "100vh", 
-      display: isAnalyzing ? 'flex' : 'block', 
+    <Container disableGutters sx={{
+      width: step === 3 ? "800px" : "670px",
+      maxWidth: step === 3 ? "800px" : "670px",
+      mx: "auto",
+      py: 4,
+      bgcolor: "transparent",
+      minHeight: "100vh",
+      display: isAnalyzing ? 'flex' : 'block',
       flexDirection: 'column',
       justifyContent: isAnalyzing ? 'center' : 'flex-start',
       alignItems: 'center'
     }}>
       {!isAnalyzing && (
-        <Box sx={{ width: "100%", maxWidth: "670px", mx: "auto" }}>
+        <Box sx={{ width: "670px", mx: "auto" }}>
           <Stepper step={step} />
         </Box>
       )}
