@@ -14,8 +14,8 @@ export default function ScheduleSelector({ transportType, selectedDays, onToggle
 
   return (
     <Box sx={{ mb: "60px" }}>
-      <Typography variant="h6" className="font-bold" sx={{ fontSize: "20px", mb: "4px" }}>언제부터, 얼마나 자주 운송하세요?</Typography>
-      <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: 4, fontWeight: 500 }}>
+      <Typography sx={{ fontSize: "20px", fontWeight: 700, mb: "8px" }}>언제부터, 얼마나 자주 운송하세요?</Typography>
+      <Typography sx={{ color: "#7C818E", fontSize: "16px", mb: "20px", fontWeight: 500 }}>
         {isRegular ? (
           "정확하지 않아도 괜찮아요. 분석을 위해 평소 운송 규모를 알려주세요."
         ) : (
