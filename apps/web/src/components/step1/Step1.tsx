@@ -10,12 +10,14 @@ interface Step1Props {
   selectedDays: string[];
   vehicleType: VehicleId;
   weight: string;
+  firstShipmentMonth: string;
   departure: string;
   destination: string;
   onTransportTypeChange: (type: TransportType) => void;
   onToggleDay: (day: string) => void;
   onVehicleChange: (id: VehicleId) => void;
   onWeightChange: (weight: string) => void;
+  onFirstShipmentMonthChange: (month: string) => void;
   onDepartureChange: (address: string) => void;
   onDestinationChange: (address: string) => void;
   onNext: () => void;
@@ -26,20 +28,31 @@ export default function Step1({
   selectedDays,
   vehicleType,
   weight,
+  firstShipmentMonth,
   departure,
   destination,
   onTransportTypeChange,
   onToggleDay,
   onVehicleChange,
   onWeightChange,
+  onFirstShipmentMonthChange,
   onDepartureChange,
   onDestinationChange,
   onNext,
 }: Step1Props) {
   return (
     <>
-      <TransportTypeSelector transportType={transportType} onSelect={onTransportTypeChange} />
-      <ScheduleSelector transportType={transportType} selectedDays={selectedDays} onToggleDay={onToggleDay} />
+      <TransportTypeSelector
+        transportType={transportType}
+        onSelect={onTransportTypeChange}
+      />
+      <ScheduleSelector
+        transportType={transportType}
+        selectedDays={selectedDays}
+        onToggleDay={onToggleDay}
+        firstShipmentMonth={firstShipmentMonth}
+        onMonthChange={onFirstShipmentMonthChange}
+      />
       <RouteInput
         departure={departure}
         destination={destination}

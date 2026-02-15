@@ -18,6 +18,7 @@ export default function Home() {
     selectedDays,
     vehicleType,
     weight,
+    firstShipmentMonth,
     departure,
     destination,
     budget,
@@ -27,6 +28,7 @@ export default function Home() {
     analysisResult,
     setTransportType,
     setWeight,
+    setFirstShipmentMonth,
     setDeparture,
     setDestination,
     setBudget,
@@ -69,12 +71,14 @@ export default function Home() {
             selectedDays={selectedDays}
             vehicleType={vehicleType}
             weight={weight}
+            firstShipmentMonth={firstShipmentMonth}
             departure={departure}
             destination={destination}
             onTransportTypeChange={setTransportType}
             onToggleDay={toggleDay}
             onVehicleChange={handleVehicleChange}
             onWeightChange={setWeight}
+            onFirstShipmentMonthChange={setFirstShipmentMonth}
             onDepartureChange={setDeparture}
             onDestinationChange={setDestination}
             onNext={handleStep1Next}
