@@ -41,6 +41,7 @@ export default function Home() {
     handleVehicleChange,
     handleBudgetUpdate,
     setStep,
+    resetStep1,
   } = useFormWizard();
 
   const containerWidth = step === 3 ? CONTAINER_WIDTH_RESULTS : CONTAINER_WIDTH_DEFAULT;
@@ -108,7 +109,7 @@ export default function Home() {
             vehicleType={vehicleType}
             weight={weight}
             selectedDays={selectedDays}
-            onRestart={() => setStep(1)}
+            onRestart={resetStep1}
             onBudgetUpdate={handleBudgetUpdate}
           />
         )}

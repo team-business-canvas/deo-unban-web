@@ -100,6 +100,18 @@ export function useFormWizard() {
     setCustomBudget(c);
   };
 
+  const resetStep1 = () => {
+    setTransportType("regular");
+    setSelectedDays(["월"]);
+    setVehicleType("cargo");
+    setWeight("1톤");
+    const now = new Date();
+    setFirstShipmentMonth(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`);
+    setDeparture("");
+    setDestination("");
+    setStep(1);
+  };
+
   return {
     // State
     step,
@@ -134,5 +146,6 @@ export function useFormWizard() {
     handleVehicleChange,
     handleBudgetUpdate,
     setStep,
+    resetStep1,
   };
 }
