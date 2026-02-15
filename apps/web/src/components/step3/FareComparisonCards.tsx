@@ -52,8 +52,8 @@ function OptimalFareCard({ currentAnnualFare, analysisResult }: { currentAnnualF
         <Divider sx={{ width: '100%', my: "10px", borderColor: "#F1F5F9" }} />
 
         <Typography sx={{ color: "textGray.tertiary", fontSize: "16px", fontWeight: 600 }}>예상 1회 운송 비용</Typography>
-        <Typography sx={{ fontSize: "32px", fontWeight: 700, color: "textGray.primary" }}>{formatNumber(511000)}원</Typography>
-        <Typography sx={{ color: "textGray.placeholder", fontSize: "12px", fontWeight: 600, mt: "-2px" }}>최소 434,350원 ~ 최대 587,650원</Typography>
+        <Typography sx={{ fontSize: "32px", fontWeight: 700, color: "textGray.primary" }}>{formatNumber(analysisResult.unitPrice)}원</Typography>
+        <Typography sx={{ color: "textGray.placeholder", fontSize: "12px", fontWeight: 600, mt: "-2px" }}>최소 {formatNumber(analysisResult.minPrice)}원 ~ 최대 {formatNumber(analysisResult.maxPrice)}원</Typography>
       </Box>
     </Box>
   );

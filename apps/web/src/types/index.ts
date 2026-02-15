@@ -11,6 +11,11 @@ export interface Agreements {
 export interface AnalysisResult {
   optimalMonthlyFare: number;
   annualTotal: number;
+  unitPrice: number;
+  minPrice: number;
+  maxPrice: number;
+  distanceKm: string;
+  durationMinutes: number;
 }
 
 export interface Vehicle {
@@ -53,20 +58,26 @@ export enum UnbanCarTon {
 }
 
 export type UnbanFreightRequest = {
+  trackingId: string;
+  freightCalculation: {
+    carType: UnbanCarType;
+    carTon: UnbanCarTon;
+    fromAddress: string;
+    toAddress: string;
+  };
+  description: {
+    orderType: string; // "정기" | "비정기"
+    orderMonth: string; // "1" ~ "12"
+    weekday?: string; // "월,화,수"
+    averageFreightType: string; // "월간" | "연간"
+    averageFreight: number;
+  };
   userInfo: {
     userName: string;
     businessName: string;
     phoneNumber: string;
     email: string;
     isMarketingTermsAgreed: boolean;
-  };
-  freightInfo: {
-    startAddr: string;
-    startDetailAddr?: string;
-    endAddr: string;
-    endDetailAddr?: string;
-    carType: UnbanCarType;
-    carTon: UnbanCarTon;
   };
 };
 

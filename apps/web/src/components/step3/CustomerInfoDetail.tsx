@@ -1,5 +1,5 @@
 import { Box, Divider, Paper, Typography } from "@mui/material";
-import { ContactInfo, VehicleId } from "@/types";
+import { ContactInfo, VehicleId, AnalysisResult } from "@/types";
 import { VEHICLES } from "@/constants";
 
 interface CustomerInfoDetailProps {
@@ -8,9 +8,10 @@ interface CustomerInfoDetailProps {
   vehicleType: VehicleId | null;
   weight: string;
   annualTrips: number;
+  analysisResult: AnalysisResult;
 }
 
-export default function CustomerInfoDetail({ contactInfo, transportType, vehicleType, weight, annualTrips }: CustomerInfoDetailProps) {
+export default function CustomerInfoDetail({ contactInfo, transportType, vehicleType, weight, annualTrips, analysisResult }: CustomerInfoDetailProps) {
   const customerFields = [
     { label: "이름", value: contactInfo.name || "홍길동" },
     { label: "회사명", value: contactInfo.company || "업체명 예시" },
@@ -21,11 +22,15 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
 
   const vehicleName = vehicleType ? VEHICLES.find(v => v.id === vehicleType)?.name : "미선택";
 
+  // Format duration: if > 60 min, show hours/mins? User said "분으로 변환해서 넣어주면돼".
+  // So "80분" is fine.
+  const durationText = `${analysisResult.durationMinutes}분`;
+
   const analysisFields = [
     { label: "출발지", value: "서울특별시 강남구 테헤란로 152" },
     { label: "도착지", value: "서울특별시 강남구 테헤란로 152" },
-    { label: "총 거리", value: "145km" },
-    { label: "소요 시간", value: "약 1시간 20분" },
+    { label: "총 거리", value: `${analysisResult.distanceKm}km` },
+    { label: "소요 시간", value: durationText },
     { label: "운송 유형", value: transportType === "regular" ? "정기" : "비정기" },
     { label: "차량", value: vehicleName || "카고" },
     { label: "톤수", value: weight },

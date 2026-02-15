@@ -67,6 +67,7 @@ app.post("/calculate-fare", async (c) => {
 });
 
 app.post("/unban/token", async (c) => {
+  console.log("Available Env Keys:", Object.keys(c.env));
   try {
     const tokenData = await getUnbanAccessToken({
       UNBAN_API_URL: c.env.UNBAN_API_URL,
