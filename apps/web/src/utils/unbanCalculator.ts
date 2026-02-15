@@ -43,7 +43,6 @@ export async function calculateUnbanFare(requestData: UnbanFreightRequest): Prom
         }
 
         const result = await response.json() as UnbanFreightResponse;
-        console.log({result})
 
         return result;
     } catch (error) {
