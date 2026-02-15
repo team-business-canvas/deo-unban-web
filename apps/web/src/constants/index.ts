@@ -33,6 +33,9 @@ export const BUDGETS = [
   "직접 입력",
 ];
 
+export const MIN_CUSTOM_BUDGET = 1;
+export const MAX_CUSTOM_BUDGET = 1_000_000_000_000; // 1조
+
 // Layout
 export const CONTAINER_WIDTH_DEFAULT = "670px";
 export const CONTAINER_WIDTH_RESULTS = "800px";

@@ -1,5 +1,6 @@
 import { Box, Grid, TextField, Typography, SxProps, Theme } from "@mui/material";
-import { BUDGETS } from "@/constants";
+import { BUDGETS, MIN_CUSTOM_BUDGET, MAX_CUSTOM_BUDGET } from "@/constants";
+import { useState } from "react";
 import { formatNumber, getBudgetValue } from "@/utils";
 
 interface BudgetSelectorProps {
@@ -19,6 +20,9 @@ export default function BudgetSelector({
   hideHeader = false,
   sx: sxProp = {}
 }: BudgetSelectorProps) {
+  const [isError, setIsError] = useState(false);
+  const [showErrorTooltip, setShowErrorTooltip] = useState(false);
+
   return (
     <Box sx={{ mb: hideHeader ? 0 : "60px", ...(sxProp as object) }}>
       {!hideHeader && (
@@ -69,7 +73,41 @@ export default function BudgetSelector({
       </Grid>
 
       {budget === "직접 입력" && (
-        <Box sx={{ mt: "8px" }}>
+        <Box sx={{ mt: "8px", position: "relative" }}>
+          {showErrorTooltip && (
+            <Box
+              sx={{
+                position: "absolute",
+                top: -50,
+                left: "50%",
+                transform: "translateX(-50%)",
+                width: "max-content",
+                bgcolor: "#FF406E",
+                color: "white",
+                px: 2,
+                py: 1,
+                borderRadius: "8px",
+                boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
+                zIndex: 10,
+                "&::after": {
+                  content: '""',
+                  position: "absolute",
+                  bottom: -6,
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  width: 0,
+                  height: 0,
+                  borderLeft: "6px solid transparent",
+                  borderRight: "6px solid transparent",
+                  borderTop: "6px solid #FF406E",
+                },
+              }}
+            >
+              <Typography sx={{ fontSize: "14px", fontWeight: 600 }}>
+                정확한 운임을 입력하셨나요?
+              </Typography>
+            </Box>
+          )}
           <TextField
             fullWidth
             variant="outlined"
@@ -79,14 +117,37 @@ export default function BudgetSelector({
               const val = e.target.value.replace(/[^0-9]/g, "");
               if (val === "") {
                 onCustomBudgetChange("");
+                setIsError(false);
+                setShowErrorTooltip(false);
               } else {
+                const numVal = parseInt(val, 10);
+                if (numVal < MIN_CUSTOM_BUDGET || numVal > MAX_CUSTOM_BUDGET) {
+                  setIsError(true);
+                  if (!showErrorTooltip) {
+                    setShowErrorTooltip(true);
+                    setTimeout(() => {
+                      setShowErrorTooltip(false);
+                      // Do NOT reset isError here to keep the red border
+                    }, 5000);
+                  }
+                } else {
+                  setIsError(false);
+                  setShowErrorTooltip(false);
+                }
                 const formatted = Number(val).toLocaleString();
                 onCustomBudgetChange(formatted);
               }
             }}
             InputProps={{
               endAdornment: (
-                <Typography sx={{ color: "textGray.tertiary", fontSize: "18px", fontWeight: 600, ml: "8px" }}>
+                <Typography
+                  sx={{
+                    color: "textGray.tertiary",
+                    fontSize: "18px",
+                    fontWeight: 600,
+                    ml: "8px",
+                  }}
+                >
                   원
                 </Typography>
               ),
@@ -94,6 +155,19 @@ export default function BudgetSelector({
                 height: "60px",
                 bgcolor: "#fff",
                 pr: "20px",
+                "& .MuiOutlinedInput-notchedOutline": {
+                  borderColor: isError ? "#ED3B72" : "inherit",
+                  borderWidth: isError ? "1px" : "1px",
+                  boxShadow: isError ? "0px 0px 0px 3px #ED3B7226" : "none",
+                },
+                "&:hover .MuiOutlinedInput-notchedOutline": {
+                  borderColor: isError ? "#ED3B72" : "inherit",
+                  boxShadow: isError ? "0px 0px 0px 3px #ED3B7226" : "none",
+                },
+                "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                  borderColor: isError ? "#ED3B72" : "primary.main",
+                  boxShadow: isError ? "0px 0px 0px 3px #ED3B7226" : "none",
+                },
                 "& input": {
                   padding: "0 0 0 20px",
                   fontSize: "18px",
@@ -101,14 +175,14 @@ export default function BudgetSelector({
                   color: "textGray.primary",
                   textAlign: "right",
                   height: "60px",
-                  boxSizing: "border-box"
+                  boxSizing: "border-box",
                 },
                 "& input::placeholder": {
                   fontSize: "18px",
                   fontWeight: 500,
-                  textAlign: "left"
-                }
-              }
+                  textAlign: "left",
+                },
+              },
             }}
           />
         </Box>
