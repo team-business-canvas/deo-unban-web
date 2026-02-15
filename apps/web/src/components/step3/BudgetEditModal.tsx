@@ -2,6 +2,7 @@ import { Box, Button, Dialog, IconButton, Typography, Tooltip } from "@mui/mater
 import CloseIcon from "@mui/icons-material/Close";
 import { useState, useEffect } from "react";
 import BudgetSelector from "../step2/BudgetSelector";
+import ValidatedSubmitButton from "../common/ValidatedSubmitButton";
 import { MIN_CUSTOM_BUDGET, MAX_CUSTOM_BUDGET } from "@/constants";
 
 interface BudgetEditModalProps {
@@ -117,83 +118,18 @@ export default function BudgetEditModal({
       />
 
       <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
-        <Box
+        <ValidatedSubmitButton
+          onClick={handleUpdate}
+          isValid={isValid}
           sx={{
-            position: "relative",
-            display: "inline-block",
-            // Crucial: allow mouse even if button is disabled (MUI disabled buttons have pointer-events: none)
-            cursor: !isValid ? "not-allowed" : "default",
-            "&:hover .error-tooltip": {
-              opacity: 1,
-              visibility: "visible",
-            },
+            minWidth: "120px",
+            height: "48px",
+            borderRadius: "8px",
+            fontSize: "18px",
           }}
         >
-          {!isValid && (
-            <Box
-              className="error-tooltip"
-              sx={{
-                position: "absolute",
-                top: -50,
-                left: "50%",
-                transform: "translateX(-50%)",
-                width: "max-content",
-                bgcolor: "#FF406E",
-                color: "white",
-                px: 2,
-                py: 1,
-                borderRadius: "8px",
-                boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
-                zIndex: 10,
-                opacity: 0,
-                visibility: "hidden", // use visibility for better a11y/layout
-                pointerEvents: "none",
-                transition: "opacity 0.2s ease, visibility 0.2s ease",
-                "&::after": {
-                  content: '""',
-                  position: "absolute",
-                  bottom: -6,
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                  width: 0,
-                  height: 0,
-                  borderLeft: "6px solid transparent",
-                  borderRight: "6px solid transparent",
-                  borderTop: "6px solid #FF406E",
-                },
-              }}
-            >
-              <Typography sx={{ fontSize: "14px", fontWeight: 600 }}>
-                위에 입력하지 않은 정보가 있어요!
-              </Typography>
-            </Box>
-          )}
-
-          {/* Wrapper specifically for the button to ensure it captures hover */}
-          <Box component="span" sx={{ display: 'inline-block', width: '100%' }}>
-            <Button
-              variant="contained"
-              color="primary"
-              onClick={handleUpdate}
-              disabled={!isValid}
-              sx={{
-                minWidth: "120px",
-                height: "48px",
-                borderRadius: "8px",
-                fontSize: "18px",
-                // Ensure the button itself (if enabled) doesn't block events, though usually desirable.
-                // When disabled, MUI sets pointer-events: none, so the wrapper box catches the hover.
-                "&.Mui-disabled": {
-                  bgcolor: "#E0E0E0",
-                  color: "#9E9E9E",
-                  pointerEvents: "none" // reinforce
-                },
-              }}
-            >
-              수정 완료
-            </Button>
-          </Box>
-        </Box>
+          수정 완료
+        </ValidatedSubmitButton>
       </Box>
     </Dialog>
   );
