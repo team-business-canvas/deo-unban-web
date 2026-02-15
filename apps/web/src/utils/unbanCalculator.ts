@@ -22,6 +22,8 @@ export async function getUnbanAccessToken() {
 }
 
 export async function calculateUnbanFare(requestData: UnbanFreightRequest): Promise<UnbanFreightResponse> {
+    console.log("Calculating Unban Fare...");
+    console.log("Request Data:", requestData);
     try {
         const tokenData = await getUnbanAccessToken();
         const accessToken = tokenData.access_token;

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import Image from "next/image";
+import html2canvas from "html2canvas";
 import { AnalysisResult, ContactInfo, VehicleId } from "@/types";
 import { formatNumber, getBudgetValue } from "@/utils";
 import FareComparisonCards from "./FareComparisonCards";
@@ -22,6 +23,7 @@ interface Step3Props {
   onBudgetUpdate: (budget: string, customBudget: string) => void;
   departure: string;
   destination: string;
+  onReportGenerated?: (base64: string) => void;
 }
 
 export default function Step3({
@@ -37,8 +39,36 @@ export default function Step3({
   onBudgetUpdate,
   departure,
   destination,
+  onReportGenerated,
 }: Step3Props) {
   const [showBudgetModal, setShowBudgetModal] = useState(false);
+  const [capturedImage, setCapturedImage] = useState<string | null>(null);
+  const reportRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (reportRef.current) {
+        // Delay to ensure fonts and layout finalized
+        const timer = setTimeout(() => {
+            html2canvas(reportRef.current as HTMLElement, {
+                useCORS: true, 
+                scale: 2, 
+                logging: false,
+                backgroundColor: "#ffffff", 
+            }).then((canvas) => {
+                const base64 = canvas.toDataURL("image/png");
+                console.log("Report Image Generated (length):", base64.length);
+                setCapturedImage(base64);
+                
+                if (onReportGenerated) {
+                    onReportGenerated(base64);
+                }
+            }).catch((err) => {
+                console.error("Failed to generate report image:", err);
+            });
+        }, 1000); 
+        return () => clearTimeout(timer);
+    }
+  }, [analysisResult]);
 
   const monthlyBudget = getBudgetValue(budget, customBudget);
   const currentAnnualFare = monthlyBudget * 12;
@@ -50,6 +80,7 @@ export default function Step3({
   return (
     <Box sx={{ pb: 6 }}>
       <Paper
+        ref={reportRef}
         elevation={0}
         sx={{
           py: "32px",
@@ -154,6 +185,32 @@ export default function Step3({
         initialCustomBudget={customBudget}
         onUpdate={onBudgetUpdate}
       />
+
+        {capturedImage && (
+            <Box sx={{ mt: 5, textAlign: 'center', p: 2, border: '1px dashed #ccc', borderRadius: 2 }}>
+                <Typography variant="body2" sx={{ mb: 1, color: 'text.secondary' }}>
+                   개발용: 리포트 자동 캡처 미리보기
+                </Typography>
+                <img 
+                    src={capturedImage} 
+                    alt="Report Capture Preview" 
+                    style={{ maxWidth: '100%', height: 'auto', border: '1px solid #ddd', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }} 
+                />
+                 <Button 
+                    variant="outlined" 
+                    size="small" 
+                    sx={{ mt: 2 }} 
+                    onClick={() => {
+                        const link = document.createElement('a');
+                        link.href = capturedImage;
+                        link.download = 'report-capture.png';
+                        link.click();
+                    }}
+                >
+                    이미지 다운로드
+                </Button>
+            </Box>
+        )}
     </Box>
   );
 }
