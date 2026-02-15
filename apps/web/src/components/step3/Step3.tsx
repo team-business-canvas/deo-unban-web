@@ -20,6 +20,8 @@ interface Step3Props {
   selectedDays: string[];
   onRestart: () => void;
   onBudgetUpdate: (budget: string, customBudget: string) => void;
+  departure: string;
+  destination: string;
 }
 
 export default function Step3({
@@ -33,6 +35,8 @@ export default function Step3({
   selectedDays,
   onRestart,
   onBudgetUpdate,
+  departure,
+  destination,
 }: Step3Props) {
   const [showBudgetModal, setShowBudgetModal] = useState(false);
 
@@ -40,6 +44,8 @@ export default function Step3({
   const currentAnnualFare = monthlyBudget * 12;
   const isSavingsFound = currentAnnualFare > analysisResult.annualTotal;
   const savingsAmount = currentAnnualFare - analysisResult.annualTotal;
+
+  const calculatedAnnualTrips = transportType === "regular" ? selectedDays.length * 52 : 12;
 
   return (
     <Box sx={{ pb: 6 }}>
@@ -79,7 +85,7 @@ export default function Step3({
             savingsAmount={savingsAmount}
             currentAnnualFare={currentAnnualFare}
             optimalAnnualFare={analysisResult.annualTotal}
-            transportCount={selectedDays.length * 52}
+            transportCount={calculatedAnnualTrips}
           />
         ) : (
           <OptimizationStrategy />
@@ -120,7 +126,10 @@ export default function Step3({
         transportType={transportType}
         vehicleType={vehicleType}
         weight={weight}
-        annualTrips={selectedDays.length * 52}
+        annualTrips={calculatedAnnualTrips}
+        analysisResult={analysisResult}
+        departure={departure}
+        destination={destination}
       />
 
       <Box sx={{ display: "flex", justifyContent: "center", mt: "40px" }}>

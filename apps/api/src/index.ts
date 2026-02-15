@@ -1,11 +1,14 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { getUnbanAccessToken, UnbanBindings } from "./services/unban";
 
 
 type Bindings = {
-
   ALLOWED_ORIGINS: string;
   RATE_LIMITER: RateLimit;
+  UNBAN_API_URL: string;
+  UNBAN_CLIENT_ID: string;
+  UNBAN_CLIENT_SECRET: string;
 };
 
 
@@ -61,6 +64,21 @@ app.post("/calculate-fare", async (c) => {
     annualTotal: optimalMonthlyFare * 12,
     message: "Analysis completed"
   });
+});
+
+app.post("/unban/token", async (c) => {
+  console.log("Available Env Keys:", Object.keys(c.env));
+  try {
+    const tokenData = await getUnbanAccessToken({
+      UNBAN_API_URL: c.env.UNBAN_API_URL,
+      UNBAN_CLIENT_ID: c.env.UNBAN_CLIENT_ID,
+      UNBAN_CLIENT_SECRET: c.env.UNBAN_CLIENT_SECRET,
+    });
+    return c.json(tokenData);
+  } catch (error) {
+    console.error("Token fetch error:", error);
+    return c.json({ error: "Failed to fetch token" }, 500);
+  }
 });
 
 export default app;

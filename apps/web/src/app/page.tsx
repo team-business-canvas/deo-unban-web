@@ -111,6 +111,8 @@ export default function Home() {
             selectedDays={selectedDays}
             onRestart={resetStep1}
             onBudgetUpdate={handleBudgetUpdate}
+            departure={departure}
+            destination={destination}
           />
         )}
       </Box>
