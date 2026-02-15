@@ -1,14 +1,15 @@
-import { Box, Button } from "@mui/material";
+import { Box } from "@mui/material";
 import { TransportType, VehicleId } from "@/types";
 import TransportTypeSelector from "./TransportTypeSelector";
 import ScheduleSelector from "./ScheduleSelector";
 import RouteInput from "./RouteInput";
 import VehicleWeightSelector from "./VehicleWeightSelector";
+import ValidatedSubmitButton from "../common/ValidatedSubmitButton";
 
 interface Step1Props {
   transportType: TransportType;
   selectedDays: string[];
-  vehicleType: VehicleId;
+  vehicleType: VehicleId | null;
   weight: string;
   firstShipmentMonth: string;
   departure: string;
@@ -40,6 +41,12 @@ export default function Step1({
   onDestinationChange,
   onNext,
 }: Step1Props) {
+  // Validation Logic
+  const isRegularCheck = transportType === "regular" ? selectedDays.length > 0 : true;
+  const isCommonCheck = !!(vehicleType && weight && departure && destination);
+  
+  const isValid = isRegularCheck && isCommonCheck;
+
   return (
     <>
       <TransportTypeSelector
@@ -66,15 +73,15 @@ export default function Step1({
         onWeightSelect={onWeightChange}
       />
       <Box sx={{ mt: 4 }}>
-        <Button
+        <ValidatedSubmitButton
           fullWidth
-          variant="contained"
-          color="primary"
           size="large"
+          color="primary"
           onClick={onNext}
+          isValid={isValid}
         >
           이 조건으로 분석 시작하기
-        </Button>
+        </ValidatedSubmitButton>
       </Box>
     </>
   );
