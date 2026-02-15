@@ -15,6 +15,12 @@ export function useFormWizard() {
   const [selectedDays, setSelectedDays] = useState<string[]>(["월"]);
   const [vehicleType, setVehicleType] = useState<VehicleId>("cargo");
   const [weight, setWeight] = useState("1톤");
+  const [firstShipmentMonth, setFirstShipmentMonth] = useState(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    return `${year}-${String(month).padStart(2, "0")}`;
+  });
 
   const [departure, setDeparture] = useState("");
   const [destination, setDestination] = useState("");
@@ -103,6 +109,7 @@ export function useFormWizard() {
     selectedDays,
     vehicleType,
     weight,
+    firstShipmentMonth,
     departure,
     destination,
     budget,
@@ -113,6 +120,7 @@ export function useFormWizard() {
     // Setters
     setTransportType,
     setWeight,
+    setFirstShipmentMonth,
     setDeparture,
     setDestination,
     setBudget,
