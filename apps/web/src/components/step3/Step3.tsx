@@ -4,6 +4,7 @@ import Image from "next/image";
 import html2canvas from "html2canvas";
 import { AnalysisResult, ContactInfo, VehicleId } from "@/types";
 import { formatNumber, getBudgetValue } from "@/utils";
+import { uploadUnbanImage } from "@/utils/unbanCalculator";
 import FareComparisonCards from "./FareComparisonCards";
 import SavingsResult from "./SavingsResult";
 import OptimizationStrategy from "./OptimizationStrategy";
@@ -42,6 +43,7 @@ export default function Step3({
   onReportGenerated,
 }: Step3Props) {
   const [showBudgetModal, setShowBudgetModal] = useState(false);
+  const [uploadedImageUrl, setUploadedImageUrl] = useState<string | null>(null);
   const reportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,13 +55,25 @@ export default function Step3({
                 scale: 2, 
                 logging: false,
                 backgroundColor: "#ffffff", 
-            }).then((canvas) => {
+            }).then(async (canvas) => {
                 const base64 = canvas.toDataURL("image/png");
                 console.log("Report Image Generated (length):", base64.length);
                 
                 if (onReportGenerated) {
                     onReportGenerated(base64);
                 }
+
+                try {
+                    console.log("Uploading report image...");
+                    const response = await uploadUnbanImage(base64);
+                    if (response.result && response.result.fileUrl) {
+                        console.log("Report image uploaded successfully:", response.result.fileUrl);
+                        setUploadedImageUrl(response.result.fileUrl);
+                    }
+                } catch (uploadError) {
+                    console.error("Failed to upload report image:", uploadError);
+                }
+
             }).catch((err) => {
                 console.error("Failed to generate report image:", err);
             });
