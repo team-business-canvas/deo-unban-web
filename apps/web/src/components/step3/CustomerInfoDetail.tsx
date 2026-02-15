@@ -9,9 +9,11 @@ interface CustomerInfoDetailProps {
   weight: string;
   annualTrips: number;
   analysisResult: AnalysisResult;
+  departure: string;
+  destination: string;
 }
 
-export default function CustomerInfoDetail({ contactInfo, transportType, vehicleType, weight, annualTrips, analysisResult }: CustomerInfoDetailProps) {
+export default function CustomerInfoDetail({ contactInfo, transportType, vehicleType, weight, annualTrips, analysisResult, departure, destination }: CustomerInfoDetailProps) {
   const customerFields = [
     { label: "이름", value: contactInfo.name || "홍길동" },
     { label: "회사명", value: contactInfo.company || "업체명 예시" },
@@ -27,8 +29,8 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
   const durationText = `${analysisResult.durationMinutes}분`;
 
   const analysisFields = [
-    { label: "출발지", value: "서울특별시 강남구 테헤란로 152" },
-    { label: "도착지", value: "서울특별시 강남구 테헤란로 152" },
+    { label: "출발지", value: departure },
+    { label: "도착지", value: destination },
     { label: "총 거리", value: `${analysisResult.distanceKm}km` },
     { label: "소요 시간", value: durationText },
     { label: "운송 유형", value: transportType === "regular" ? "정기" : "비정기" },
