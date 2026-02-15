@@ -12,9 +12,9 @@ export function useFormWizard() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [loading, setLoading] = useState(false);
   const [transportType, setTransportType] = useState<TransportType>("regular");
-  const [selectedDays, setSelectedDays] = useState<string[]>(["월"]);
-  const [vehicleType, setVehicleType] = useState<VehicleId>("cargo");
-  const [weight, setWeight] = useState("1톤");
+  const [selectedDays, setSelectedDays] = useState<string[]>([]);
+  const [vehicleType, setVehicleType] = useState<VehicleId | null>(null);
+  const [weight, setWeight] = useState("");
   const [firstShipmentMonth, setFirstShipmentMonth] = useState(() => {
     const now = new Date();
     const year = now.getFullYear();
@@ -89,10 +89,7 @@ export function useFormWizard() {
 
   const handleVehicleChange = (newVehicleId: VehicleId) => {
     setVehicleType(newVehicleId);
-    const validWeights = VEHICLE_WEIGHT_RULES[newVehicleId];
-    if (validWeights && !validWeights.includes(weight)) {
-      setWeight(validWeights[0]);
-    }
+    setWeight("");
   };
 
   const handleBudgetUpdate = (b: string, c: string) => {
@@ -102,9 +99,9 @@ export function useFormWizard() {
 
   const resetStep1 = () => {
     setTransportType("regular");
-    setSelectedDays(["월"]);
-    setVehicleType("cargo");
-    setWeight("1톤");
+    setSelectedDays([]);
+    setVehicleType(null);
+    setWeight("");
     const now = new Date();
     setFirstShipmentMonth(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`);
     setDeparture("");

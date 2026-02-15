@@ -5,7 +5,7 @@ import { VEHICLES } from "@/constants";
 interface CustomerInfoDetailProps {
   contactInfo: ContactInfo;
   transportType: "regular" | "irregular";
-  vehicleType: VehicleId;
+  vehicleType: VehicleId | null;
   weight: string;
   annualTrips: number;
 }
@@ -19,13 +19,15 @@ export default function CustomerInfoDetail({ contactInfo, transportType, vehicle
     { label: "업무 메일 주소", value: contactInfo.email || "example@company.com" },
   ];
 
+  const vehicleName = vehicleType ? VEHICLES.find(v => v.id === vehicleType)?.name : "미선택";
+
   const analysisFields = [
     { label: "출발지", value: "서울특별시 강남구 테헤란로 152" },
     { label: "도착지", value: "서울특별시 강남구 테헤란로 152" },
     { label: "총 거리", value: "145km" },
     { label: "소요 시간", value: "약 1시간 20분" },
     { label: "운송 유형", value: transportType === "regular" ? "정기" : "비정기" },
-    { label: "차량", value: VEHICLES.find(v => v.id === vehicleType)?.name || "카고" },
+    { label: "차량", value: vehicleName || "카고" },
     { label: "톤수", value: weight },
     { label: "연간 운송 횟수", value: `${annualTrips}회` },
   ];

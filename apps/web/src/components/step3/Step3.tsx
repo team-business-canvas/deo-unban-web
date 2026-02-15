@@ -15,7 +15,7 @@ interface Step3Props {
   analysisResult: AnalysisResult;
   contactInfo: ContactInfo;
   transportType: "regular" | "irregular";
-  vehicleType: VehicleId;
+  vehicleType: VehicleId | null;
   weight: string;
   selectedDays: string[];
   onRestart: () => void;
