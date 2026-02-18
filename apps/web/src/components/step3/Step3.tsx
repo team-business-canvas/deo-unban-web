@@ -126,9 +126,9 @@ export default function Step3({
                             savings_status: savingsStatus
                         };
 
-                        console.log("Submitting to Recatch...", formAnswers);
+                        // console.log("Submitting to Recatch...", formAnswers);
                         await submitRecatchForm(visitorId, formAnswers);
-                        console.log("Recatch submission successful");
+                        // console.log("Recatch submission successful");
                     }
 
                 } catch (uploadError) {
