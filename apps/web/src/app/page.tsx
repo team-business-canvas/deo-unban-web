@@ -1,6 +1,7 @@
 "use client";
 
 import { Container, Box } from "@mui/material";
+import { useEffect } from "react";
 import Stepper from "@/components/Stepper";
 import Step1 from "@/components/step1/Step1";
 import Step2 from "@/components/step2/Step2";
@@ -44,6 +45,10 @@ export default function Home() {
     setStep,
     resetStep1,
   } = useFormWizard();
+  
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [step]);
 
   const containerWidth = step === 3 ? CONTAINER_WIDTH_RESULTS : CONTAINER_WIDTH_DEFAULT;
 

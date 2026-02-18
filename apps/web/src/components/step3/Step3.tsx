@@ -89,13 +89,13 @@ export default function Step3({
           destination: destination,
           vehicle_type: mapVehicleToRecatch(vehicleType),
           tonnage: mapWeightToRecatch(weight),
-          recommended_price: analysisResult.unitPrice.toString(),
-          estimated_annual_fare: analysisResult.annualTotal.toString(),
+          recommended_price: analysisResult?.unitPrice?.toString() ?? "0",
+          estimated_annual_fare: analysisResult?.annualTotal?.toString() ?? "0",
           current_annual_fare: currentAnnualVal.toString(),
           marketing_consent: marketingConsent ? "true" : "false",
           image_url: uploadedUrl,
           referral_source: "운반비 계산기",
-          savings_status: getSavingsStatus(currentAnnualVal, analysisResult.annualTotal),
+          savings_status: getSavingsStatus(currentAnnualVal, analysisResult?.annualTotal ?? 0),
         };
 
         await submitRecatchForm(visitorId, formAnswers);
