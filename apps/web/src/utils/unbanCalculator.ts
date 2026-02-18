@@ -24,6 +24,7 @@ export async function getUnbanAccessToken() {
 }
 
 export async function calculateUnbanFare(requestData: UnbanFreightRequest): Promise<UnbanFreightResponse> {
+    // console.log({requestData})
     try {
         const tokenData = await getUnbanAccessToken();
         const accessToken = tokenData.access_token;
@@ -91,7 +92,7 @@ export async function uploadUnbanImage(base64Data: string, fileName: string = "r
         }
 
         const result = await response.json() as UnbanImageUploadResponse;
-        console.log("Image Upload Result:", result);
+        // console.log("Image Upload Result:", result);
         return result;
 
     } catch (error) {

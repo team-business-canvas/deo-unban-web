@@ -29,6 +29,7 @@ interface Step3Props {
   onReportGenerated?: (base64: string) => void;
   visitorId: string | null;
   marketingConsent: boolean;
+  firstShipmentMonth: string;
 }
 
 export default function Step3({
@@ -47,6 +48,7 @@ export default function Step3({
   onReportGenerated,
   visitorId,
   marketingConsent,
+  firstShipmentMonth,
 }: Step3Props) {
   const [showBudgetModal, setShowBudgetModal] = useState(false);
   const [showToast, setShowToast] = useState(false);
@@ -64,20 +66,19 @@ export default function Step3({
                 backgroundColor: "#ffffff", 
             }).then(async (canvas) => {
                 const base64 = canvas.toDataURL("image/png");
-                console.log("Report Image Generated (length):", base64.length);
+                // console.log("Report Image Generated (length):", base64.length);
                 
                 if (onReportGenerated) {
                     onReportGenerated(base64);
                 }
 
                 try {
-                    console.log("Uploading report image...");
                     // 1. Upload Image
                     const response = await uploadUnbanImage(base64);
                     let uploadedUrl = "";
                     
                     if (response.result && response.result.fileUrl) {
-                        console.log("Report image uploaded successfully:", response.result.fileUrl);
+                        // console.log("Report image uploaded successfully:", response.result.fileUrl);
                         uploadedUrl = response.result.fileUrl;
                         setUploadedImageUrl(uploadedUrl);
                     }
@@ -111,7 +112,7 @@ export default function Step3({
                             company: contactInfo.company || "",
                             department: contactInfo.department || "",
                             transport_type: transportType,
-                            start_month: "", // Not available in current context, maybe add later if needed
+                            start_month: firstShipmentMonth,
                             origin: departure,
                             destination: destination,
                             vehicle_type: recatchVehicleType,

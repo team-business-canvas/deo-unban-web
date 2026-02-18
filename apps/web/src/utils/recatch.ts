@@ -46,6 +46,7 @@ export async function getVisitorId(): Promise<string> {
  */
 export async function submitRecatchForm(visitorId: string, formAnswers: RecatchFormAnswers): Promise<void> {
     const url = `${RECATCH_API_URL}/public/form-submit/${LINK_ID}`;
+    // console.log({formAnswers, visitorId})
     
     const response = await fetch(url, {
         method: "POST",
@@ -71,6 +72,7 @@ export async function submitRecatchForm(visitorId: string, formAnswers: RecatchF
  */
 export async function updateRecatchLead(visitorId: string, updateData: RecatchUpdatePayload): Promise<void> {
     const url = `${RECATCH_API_URL}/public/form-submit/${LINK_ID}/${visitorId}`;
+    // console.log({updateData, visitorId})
 
     const response = await fetch(url, {
         method: "PATCH",

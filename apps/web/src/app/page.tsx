@@ -116,6 +116,7 @@ export default function Home() {
             destination={destination}
             visitorId={visitorId}
             marketingConsent={agreements.marketing}
+            firstShipmentMonth={firstShipmentMonth}
           />
         )}
       </Box>
