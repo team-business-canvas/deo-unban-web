@@ -14,6 +14,7 @@ export default function Home() {
     step,
     isAnalyzing,
     loading,
+    visitorId,
     transportType,
     selectedDays,
     vehicleType,
@@ -113,6 +114,8 @@ export default function Home() {
             onBudgetUpdate={handleBudgetUpdate}
             departure={departure}
             destination={destination}
+            visitorId={visitorId}
+            marketingConsent={agreements.marketing}
           />
         )}
       </Box>
