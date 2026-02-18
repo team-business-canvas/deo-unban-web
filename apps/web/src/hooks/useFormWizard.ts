@@ -3,12 +3,8 @@ import { getVisitorId } from "@/utils/recatch";
 import { TransportType, Agreements, AnalysisResult, ContactInfo, VehicleId, UnbanCarType, UnbanCarTon } from "@/types";
 import { calculateUnbanFare } from "@/utils/unbanCalculator";
 import { getBudgetValue } from "@/utils";
-import {
-  VEHICLE_WEIGHT_RULES,
-  ANALYSIS_BRIDGE_DURATION_MS,
-  MOCK_OPTIMAL_MONTHLY_FARE,
-  MOCK_ANNUAL_TOTAL,
-} from "@/constants";
+import { calculateAnnualTrips } from "@/utils/fare";
+import { ANALYSIS_BRIDGE_DURATION_MS } from "@/constants";
 
 const mapVehicleTypeToUnban = (id: VehicleId): UnbanCarType => {
   switch (id) {
@@ -40,23 +36,23 @@ const mapWeightToUnban = (weight: string): UnbanCarTon => {
   }
 };
 
+const getCurrentMonth = (): string => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+};
+
 export function useFormWizard() {
   const [step, setStep] = useState(1);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [trackingId, setTrackingId] = useState<string | null>(null);
+  const [trackingId] = useState(() => crypto.randomUUID());
   const [visitorId, setVisitorId] = useState<string | null>(null);
 
   const [transportType, setTransportType] = useState<TransportType>("regular");
   const [selectedDays, setSelectedDays] = useState<string[]>([]);
   const [vehicleType, setVehicleType] = useState<VehicleId | null>(null);
   const [weight, setWeight] = useState("");
-  const [firstShipmentMonth, setFirstShipmentMonth] = useState(() => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth() + 1;
-    return `${year}-${String(month).padStart(2, "0")}`;
-  });
+  const [firstShipmentMonth, setFirstShipmentMonth] = useState(getCurrentMonth);
 
   const [departure, setDeparture] = useState("");
   const [destination, setDestination] = useState("");
@@ -77,12 +73,6 @@ export function useFormWizard() {
   });
 
   const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
-
-  useEffect(() => {
-    if (!trackingId) {
-      setTrackingId(crypto.randomUUID());
-    }
-  }, [trackingId]);
 
   useEffect(() => {
     if (!visitorId) {
@@ -115,9 +105,6 @@ export function useFormWizard() {
     setLoading(true);
     try {
         if (!vehicleType) throw new Error("Vehicle type not selected");
-        
-        // Use a default tracking ID if null (shouldn't happen due to useEffect, but for safety)
-        const currentTrackingId = trackingId || crypto.randomUUID();
 
         // Calculate average freight
         const averageFreight = getBudgetValue(budget, customBudget);
@@ -125,7 +112,7 @@ export function useFormWizard() {
         await new Promise((resolve) => setTimeout(resolve, ANALYSIS_BRIDGE_DURATION_MS));
 
         const response = await calculateUnbanFare({
-            trackingId: currentTrackingId,
+            trackingId,
             userInfo: {
                 userName: contactInfo.name || "고객",
                 businessName: contactInfo.company || "미입력",
@@ -150,19 +137,8 @@ export function useFormWizard() {
 
         if (response.result && response.result.freightCalculation) {
             const { distanceKm, spendTimeSecond, recommendPrice, minPrice, maxPrice } = response.result.freightCalculation;
-            
-            // Calculate frequency
-            let annualTrips = 0;
-            if (transportType === "regular") {
-                annualTrips = selectedDays.length * 52; // Weeks per year
-            } else {
-                // Irregular: assume 1 per month? Or 0?
-                // Step 1 doesn't have frequency input for Irregular.
-                // Assuming minimal: 1 trip per year or month?
-                // Let's assume 1 per month (12/year) as a placeholder for "irregular but frequent enough to use calculator".
-                annualTrips = 12; 
-            }
 
+            const annualTrips = calculateAnnualTrips(transportType, selectedDays);
             const annualTotal = recommendPrice * annualTrips;
             const monthlyTotal = Math.round(annualTotal / 12);
 
@@ -208,8 +184,7 @@ export function useFormWizard() {
     setSelectedDays([]);
     setVehicleType(null);
     setWeight("");
-    const now = new Date();
-    setFirstShipmentMonth(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`);
+    setFirstShipmentMonth(getCurrentMonth());
     setDeparture("");
     setDestination("");
     setStep(1);

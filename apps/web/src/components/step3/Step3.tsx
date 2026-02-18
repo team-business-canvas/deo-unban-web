@@ -1,11 +1,12 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import Image from "next/image";
 import html2canvas from "html2canvas";
 import { AnalysisResult, ContactInfo, VehicleId } from "@/types";
-import { formatNumber, getBudgetValue } from "@/utils";
+import { getBudgetValue } from "@/utils";
 import { uploadUnbanImage } from "@/utils/unbanCalculator";
-import { submitRecatchForm, updateRecatchLead, RecatchFormAnswers } from "@/utils/recatch";
+import { submitRecatchForm, updateRecatchLead, mapVehicleToRecatch, mapWeightToRecatch, RecatchFormAnswers } from "@/utils/recatch";
+import { calculateAnnualTrips, getSavingsStatus } from "@/utils/fare";
 import FareComparisonCards from "./FareComparisonCards";
 import SavingsResult from "./SavingsResult";
 import OptimizationStrategy from "./OptimizationStrategy";
@@ -55,116 +56,80 @@ export default function Step3({
   const [uploadedImageUrl, setUploadedImageUrl] = useState<string | null>(null);
   const reportRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (reportRef.current) {
-        // Delay to ensure fonts and layout finalized
-        const timer = setTimeout(() => {
-            html2canvas(reportRef.current as HTMLElement, {
-                useCORS: true, 
-                scale: 2, 
-                logging: false,
-                backgroundColor: "#ffffff", 
-            }).then(async (canvas) => {
-                const base64 = canvas.toDataURL("image/png");
-                // console.log("Report Image Generated (length):", base64.length);
-                
-                if (onReportGenerated) {
-                    onReportGenerated(base64);
-                }
+  const captureAndSubmitReport = useCallback(async () => {
+    if (!reportRef.current) return;
 
-                try {
-                    // 1. Upload Image
-                    const response = await uploadUnbanImage(base64);
-                    let uploadedUrl = "";
-                    
-                    if (response.result && response.result.fileUrl) {
-                        // console.log("Report image uploaded successfully:", response.result.fileUrl);
-                        uploadedUrl = response.result.fileUrl;
-                        setUploadedImageUrl(uploadedUrl);
-                    }
+    try {
+      const canvas = await html2canvas(reportRef.current, {
+        useCORS: true,
+        scale: 2,
+        logging: false,
+        backgroundColor: "#ffffff",
+      });
+      const base64 = canvas.toDataURL("image/png");
+      onReportGenerated?.(base64);
 
-                    // 2. Submit to Recatch if visitorId exists
-                    if (visitorId) {
-                        const monthlyBudgetVal = getBudgetValue(budget, customBudget);
-                        const currentAnnualVal = monthlyBudgetVal * 12;
-                        const savingsStatus = currentAnnualVal > analysisResult.annualTotal ? 'down' : 'up';
-                        
-                        // Map vehicle type to Recatch allowed values
-                        // vehicleType: 'cargo' | 'wingbody' | 'top' | 'wingbody-cargo' | 'trailer' | 'damas' | 'labo'
-                        // Recatch: 'cargo' | 'wing_body' | 'top' | 'wing_body_cargo' | 'trailer' | 'damas' | 'labo'
-                        let recatchVehicleType = vehicleType as RecatchFormAnswers['vehicle_type'];
-                        if (vehicleType === 'wingbody') recatchVehicleType = 'wing_body';
-                        if (vehicleType === 'wingbody-cargo') recatchVehicleType = 'wing_body_cargo';
+      const response = await uploadUnbanImage(base64);
+      const uploadedUrl = response.result?.fileUrl || "";
+      if (uploadedUrl) setUploadedImageUrl(uploadedUrl);
 
-                        // Map weight to Recatch allowed values
-                        // weight: '0.3톤' | '0.5톤' | '1톤' | '1.4톤' | '2.5톤' | '3.5톤' | '5톤' | '5톤축' | '11톤' | '18톤' | '25톤'
-                        // Recatch: 't1', 't1_4', 't2_5', 't3_5', 't5', 't5_axle', 't11', 't18', 't25'
-                        const weightMap: Record<string, RecatchFormAnswers['tonnage']> = {
-                            '1톤': 't1', '1.4톤': 't1_4', '2.5톤': 't2_5', '3.5톤': 't3_5', 
-                            '5톤': 't5', '5톤축': 't5_axle', '11톤': 't11', '18톤': 't18', '25톤': 't25'
-                        };
-                        const recatchTonnage = weightMap[weight];
+      if (visitorId && vehicleType) {
+        const monthlyBudgetVal = getBudgetValue(budget, customBudget);
+        const currentAnnualVal = monthlyBudgetVal * 12;
 
-                        const formAnswers: RecatchFormAnswers = {
-                            name: contactInfo.name || "미입력",
-                            email: contactInfo.email || "no-email@example.com",
-                            phone: contactInfo.phone || "",
-                            company: contactInfo.company || "",
-                            department: contactInfo.department || "",
-                            transport_type: transportType,
-                            start_month: firstShipmentMonth,
-                            origin: departure,
-                            destination: destination,
-                            vehicle_type: recatchVehicleType,
-                            tonnage: recatchTonnage,
-                            recommended_price: analysisResult.unitPrice.toString(),
-                            estimated_annual_fare: analysisResult.annualTotal.toString(),
-                            current_annual_fare: currentAnnualVal.toString(),
-                            marketing_consent: marketingConsent ? "true" : "false",
-                            image_url: uploadedUrl,
-                            referral_source: "운반비 계산기",
-                            savings_status: savingsStatus
-                        };
+        const formAnswers: RecatchFormAnswers = {
+          name: contactInfo.name || "미입력",
+          email: contactInfo.email || "no-email@example.com",
+          phone: contactInfo.phone || "",
+          company: contactInfo.company || "",
+          department: contactInfo.department || "",
+          transport_type: transportType,
+          start_month: firstShipmentMonth,
+          origin: departure,
+          destination: destination,
+          vehicle_type: mapVehicleToRecatch(vehicleType),
+          tonnage: mapWeightToRecatch(weight),
+          recommended_price: analysisResult.unitPrice.toString(),
+          estimated_annual_fare: analysisResult.annualTotal.toString(),
+          current_annual_fare: currentAnnualVal.toString(),
+          marketing_consent: marketingConsent ? "true" : "false",
+          image_url: uploadedUrl,
+          referral_source: "운반비 계산기",
+          savings_status: getSavingsStatus(currentAnnualVal, analysisResult.annualTotal),
+        };
 
-                        // console.log("Submitting to Recatch...", formAnswers);
-                        await submitRecatchForm(visitorId, formAnswers);
-                        // console.log("Recatch submission successful");
-                    }
-
-                } catch (uploadError) {
-                    console.error("Failed to upload/submit:", uploadError);
-                }
-
-            }).catch((err) => {
-                console.error("Failed to generate report image:", err);
-            });
-        }, 1000); 
-        return () => clearTimeout(timer);
+        await submitRecatchForm(visitorId, formAnswers);
+      }
+    } catch (error) {
+      console.error("Failed to capture/upload/submit report:", error);
     }
   }, [analysisResult]);
 
+  useEffect(() => {
+    const timer = setTimeout(captureAndSubmitReport, 1000);
+    return () => clearTimeout(timer);
+  }, [captureAndSubmitReport]);
+
   const monthlyBudget = getBudgetValue(budget, customBudget);
   const currentAnnualFare = monthlyBudget * 12;
-  const isSavingsFound = currentAnnualFare > analysisResult.annualTotal;
+  const savingsStatus = getSavingsStatus(currentAnnualFare, analysisResult.annualTotal);
+  const isSavingsFound = savingsStatus === 'down';
   const savingsAmount = currentAnnualFare - analysisResult.annualTotal;
 
-  const calculatedAnnualTrips = transportType === "regular" ? selectedDays.length * 52 : 12;
-  
+  const calculatedAnnualTrips = calculateAnnualTrips(transportType, selectedDays);
+
   const handleConsultationRequest = async () => {
     if (!visitorId) return;
 
     try {
-        const savingsStatus = currentAnnualFare > analysisResult.annualTotal ? 'down' : 'up';
-        
-        await updateRecatchLead(visitorId, {
-            consultation: true,
-            current_annual_fare: currentAnnualFare,
-            savings_status: savingsStatus
-        });
-        
-        setShowToast(true);
+      await updateRecatchLead(visitorId, {
+        consultation: true,
+        current_annual_fare: currentAnnualFare,
+        savings_status: savingsStatus,
+      });
+      setShowToast(true);
     } catch (error) {
-        console.error("Failed to update lead:", error);
+      console.error("Failed to update lead:", error);
     }
   };
 

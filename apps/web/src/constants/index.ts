@@ -46,7 +46,3 @@ export const ANALYSIS_BRIDGE_DURATION_MS = 1000;
 // Business defaults
 export const DEFAULT_ANNUAL_TRANSPORT_COUNT = 260;
 export const WEEKS_PER_YEAR = 52;
-
-// Mock data (TODO: replace with real API)
-export const MOCK_OPTIMAL_MONTHLY_FARE = 511_000;
-export const MOCK_ANNUAL_TOTAL = 6_132_000;

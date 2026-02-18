@@ -4,48 +4,12 @@ export type UnbanBindings = {
   UNBAN_CLIENT_SECRET: string;
 };
 
-// Response format from Unban API (inferred from image)
 export type UnbanTokenResponse = {
   access_token: string;
   token_type: string;
   expires_in: number;
   scope: string;
 };
-
-export type UnbanErrorResponse = {
-  timestamp?: string;
-  status?: number;
-  error?: string;
-  path?: string;
-  exception?: string;
-  message?: string;
-};
-
-// 1.2.1 carType 차종코드
-export enum UnbanCarType {
-  DARMAS = 'DARMAS', // 다마스
-  LABOR = 'LABOR',   // 라보
-  CARGO = 'CARGO',   // 카고
-  WING_BODY = 'WING_BODY', // 윙바디
-  TOP = 'TOP',       // 탑차
-  WING_BODY_CARGO = 'WING_BODY_CARGO', // 윙바디/카고
-  TRAILER = 'TRAILER', // 트레일러
-}
-
-// 1.2.2 carTon 톤급코드
-export enum UnbanCarTon {
-  TON0_3 = 'TON0_3', // 다마스
-  TON0_5 = 'TON0_5', // 라보
-  TON1_0 = 'TON1_0', // 1톤
-  TON1_4 = 'TON1_4', // 1.4톤
-  TON2_5 = 'TON2_5', // 2.5톤
-  TON3_5 = 'TON3_5', // 3.5톤
-  TON5_0 = 'TON5_0', // 5톤
-  TON5_0_PLUS = 'TON5_0_PLUS', // 5톤축
-  TON11_0 = 'TON11_0', // 11톤
-  TON18_0 = 'TON18_0', // 18톤
-  TON25_0 = 'TON25_0', // 25톤
-}
 
 export async function getUnbanAccessToken(env: UnbanBindings): Promise<UnbanTokenResponse> {
   const { UNBAN_API_URL, UNBAN_CLIENT_ID, UNBAN_CLIENT_SECRET } = env;
@@ -54,9 +18,6 @@ export async function getUnbanAccessToken(env: UnbanBindings): Promise<UnbanToke
     throw new Error('Unban API configuration is missing');
   }
 
-  // Base64 encode credentials
-  // In Workers/Hono, btoa is available globally (or use Buffer if Node compat is enabled, usually standard Web API btoa works)
-  // Image shows: echo -n 'client_id:secret' | base64
   const credentials = `${UNBAN_CLIENT_ID}:${UNBAN_CLIENT_SECRET}`;
   const encodedCredentials = btoa(credentials);
 
@@ -67,8 +28,6 @@ export async function getUnbanAccessToken(env: UnbanBindings): Promise<UnbanToke
       method: 'POST',
       headers: {
         'Authorization': `Basic ${encodedCredentials}`,
-        // Content-Type might be needed if body exists, but query param is used.
-        // Image shows query string used in URL, no body mentioned.
       },
     });
 
