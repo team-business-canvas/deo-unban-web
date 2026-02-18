@@ -2,7 +2,6 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { getUnbanAccessToken, UnbanBindings } from "./services/unban";
 
-
 type Bindings = {
   ALLOWED_ORIGINS: string;
   RATE_LIMITER: RateLimit;
@@ -10,9 +9,6 @@ type Bindings = {
   UNBAN_CLIENT_ID: string;
   UNBAN_CLIENT_SECRET: string;
 };
-
-
-
 
 const app = new Hono<{ Bindings: Bindings }>();
 
@@ -31,8 +27,6 @@ app.use("/*", async (c, next) => {
   })(c, next);
 });
 
-// IP-based rate limiting
-// Cloudflare Rate Limiting
 app.use(async (c, next) => {
   const ip = c.req.header("cf-connecting-ip") || "unknown";
   
@@ -53,21 +47,7 @@ app.get("/", (c) => {
   return c.json({ message: "Unban API" });
 });
 
-
-
-app.post("/calculate-fare", async (c) => {
-  // Mock logic: generate an optimal fare around 500,000 ~ 6,000,000
-  // In a real app, this would use the input parameters (vehicle, weight, routes, etc.)
-  const optimalMonthlyFare = 511000; 
-  return c.json({ 
-    optimalMonthlyFare,
-    annualTotal: optimalMonthlyFare * 12,
-    message: "Analysis completed"
-  });
-});
-
 app.post("/unban/token", async (c) => {
-  console.log("Available Env Keys:", Object.keys(c.env));
   try {
     const tokenData = await getUnbanAccessToken({
       UNBAN_API_URL: c.env.UNBAN_API_URL,

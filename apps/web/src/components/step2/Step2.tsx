@@ -1,5 +1,6 @@
 import { Box, Button, Typography } from "@mui/material";
 import { Agreements, ContactInfo } from "@/types";
+import { validateEmail, validatePhone } from "@/utils/validation";
 import CompletionBanner from "./CompletionBanner";
 import BudgetSelector from "./BudgetSelector";
 import ContactForm from "./ContactForm";
@@ -32,15 +33,6 @@ export default function Step2({
   onAgreementChange,
   onSubmit,
 }: Step2Props) {
-  const validateEmail = (email: string) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-  };
-
-  const validatePhone = (phone: string) => {
-    const digits = phone.replace(/-/g, "");
-    return /^010\d{7,8}$/.test(digits);
-  };
-
   const isBudgetValid = () => {
     if (!budget) return false;
     if (budget === "직접 입력") {

@@ -1,5 +1,6 @@
 import { Box, Typography } from "@mui/material";
 import { ContactInfo } from "@/types";
+import { validateEmail, validatePhone, formatPhone } from "@/utils/validation";
 import ValidatedTextField from "@/components/common/ValidatedTextField";
 
 interface ContactFormProps {
@@ -20,29 +21,6 @@ export default function ContactForm({
   contactInfo,
   onContactChange,
 }: ContactFormProps) {
-  const validateEmail = (email: string) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-  };
-
-  const validatePhone = (phone: string) => {
-    const digits = phone.replace(/-/g, "");
-    return /^010\d{7,8}$/.test(digits);
-  };
-
-  const formatPhone = (input: string) => {
-    const digits = input.replace(/[^0-9]/g, "");
-    if (digits.length <= 3) {
-      return digits;
-    } else if (digits.length <= 7) {
-      return `${digits.slice(0, 3)}-${digits.slice(3)}`;
-    } else {
-      return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(
-        7,
-        11
-      )}`;
-    }
-  };
-
   const handleChange = (key: keyof ContactInfo, value: string) => {
     if (key === "phone") {
       const formatted = formatPhone(value);

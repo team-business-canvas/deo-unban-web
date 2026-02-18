@@ -1,7 +1,34 @@
 import FingerprintJS from '@fingerprintjs/fingerprintjs';
+import { VehicleId } from '@/types';
 
 const RECATCH_API_URL = "https://public.api.recatch.cc";
-const LINK_ID = process.env.NEXT_PUBLIC_RECATCH_LINK_ID || "qwafzprnzq"; // Fallback to spec value if env missing
+const LINK_ID = process.env.NEXT_PUBLIC_RECATCH_LINK_ID || "qwafzprnzq";
+
+export type RecatchVehicleType = 'cargo' | 'wing_body' | 'top' | 'wing_body_cargo' | 'trailer' | 'damas' | 'labo';
+export type RecatchTonnage = 't1' | 't1_4' | 't2_5' | 't3_5' | 't5' | 't5_axle' | 't11' | 't18' | 't25';
+
+const VEHICLE_TYPE_MAP: Record<VehicleId, RecatchVehicleType> = {
+    cargo: 'cargo',
+    wingbody: 'wing_body',
+    top: 'top',
+    'wingbody-cargo': 'wing_body_cargo',
+    trailer: 'trailer',
+    damas: 'damas',
+    labo: 'labo',
+};
+
+const WEIGHT_TO_TONNAGE_MAP: Record<string, RecatchTonnage> = {
+    '1톤': 't1', '1.4톤': 't1_4', '2.5톤': 't2_5', '3.5톤': 't3_5',
+    '5톤': 't5', '5톤축': 't5_axle', '11톤': 't11', '18톤': 't18', '25톤': 't25',
+};
+
+export const mapVehicleToRecatch = (vehicleType: VehicleId): RecatchVehicleType => {
+    return VEHICLE_TYPE_MAP[vehicleType];
+};
+
+export const mapWeightToRecatch = (weight: string): RecatchTonnage | undefined => {
+    return WEIGHT_TO_TONNAGE_MAP[weight];
+};
 
 export interface RecatchFormAnswers {
     name: string;
@@ -13,8 +40,8 @@ export interface RecatchFormAnswers {
     start_month?: string;
     origin?: string;
     destination?: string;
-    vehicle_type?: 'cargo' | 'wing_body' | 'top' | 'wing_body_cargo' | 'trailer' | 'damas' | 'labo';
-    tonnage?: 't1' | 't1_4' | 't2_5' | 't3_5' | 't5' | 't5_axle' | 't11' | 't18' | 't25';
+    vehicle_type?: RecatchVehicleType;
+    tonnage?: RecatchTonnage;
     recommended_price?: string;
     estimated_annual_fare?: string;
     current_annual_fare?: string;
@@ -46,8 +73,6 @@ export async function getVisitorId(): Promise<string> {
  */
 export async function submitRecatchForm(visitorId: string, formAnswers: RecatchFormAnswers): Promise<void> {
     const url = `${RECATCH_API_URL}/public/form-submit/${LINK_ID}`;
-    // console.log({formAnswers, visitorId})
-    
     const response = await fetch(url, {
         method: "POST",
         headers: {
@@ -72,8 +97,6 @@ export async function submitRecatchForm(visitorId: string, formAnswers: RecatchF
  */
 export async function updateRecatchLead(visitorId: string, updateData: RecatchUpdatePayload): Promise<void> {
     const url = `${RECATCH_API_URL}/public/form-submit/${LINK_ID}/${visitorId}`;
-    // console.log({updateData, visitorId})
-
     const response = await fetch(url, {
         method: "PATCH",
         headers: {

@@ -5,11 +5,8 @@ const getApiUrl = () => {
 };
 
 const getUnbanApiUrl = () => {
-    // Ideally this should be in env with NEXT_PUBLIC_ prefix
     return process.env.NEXT_PUBLIC_UNBAN_API_URL || "https://api-service-stage.unban.ai/cjconnect/service/api";
 };
-
-// Removed hardcoded UNBAN_IMAGE_UPLOAD_URL
 
 export async function getUnbanAccessToken() {
     const apiUrl = getApiUrl();
@@ -24,7 +21,6 @@ export async function getUnbanAccessToken() {
 }
 
 export async function calculateUnbanFare(requestData: UnbanFreightRequest): Promise<UnbanFreightResponse> {
-    // console.log({requestData})
     try {
         const tokenData = await getUnbanAccessToken();
         const accessToken = tokenData.access_token;
@@ -92,7 +88,6 @@ export async function uploadUnbanImage(base64Data: string, fileName: string = "r
         }
 
         const result = await response.json() as UnbanImageUploadResponse;
-        // console.log("Image Upload Result:", result);
         return result;
 
     } catch (error) {
