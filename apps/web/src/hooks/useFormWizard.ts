@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { getVisitorId } from "@/utils/recatch";
 import { TransportType, Agreements, AnalysisResult, ContactInfo, VehicleId, UnbanCarType, UnbanCarTon } from "@/types";
 import { calculateUnbanFare } from "@/utils/unbanCalculator";
 import { getBudgetValue } from "@/utils";
@@ -44,6 +45,7 @@ export function useFormWizard() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [loading, setLoading] = useState(false);
   const [trackingId, setTrackingId] = useState<string | null>(null);
+  const [visitorId, setVisitorId] = useState<string | null>(null);
 
   const [transportType, setTransportType] = useState<TransportType>("regular");
   const [selectedDays, setSelectedDays] = useState<string[]>([]);
@@ -81,6 +83,12 @@ export function useFormWizard() {
       setTrackingId(crypto.randomUUID());
     }
   }, [trackingId]);
+
+  useEffect(() => {
+    if (!visitorId) {
+      getVisitorId().then(setVisitorId).catch(console.error);
+    }
+  }, [visitorId]);
 
   const toggleDay = (day: string) => {
     setSelectedDays((prev) =>
@@ -214,6 +222,7 @@ export function useFormWizard() {
     isAnalyzing,
     loading,
     trackingId,
+    visitorId,
     transportType,
     selectedDays,
     vehicleType,
